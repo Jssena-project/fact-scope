@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FactScope – Cek Fakta Video YouTube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#1c1d21;--surface:#27292e;--surface2:#33363c;--line:#41444b;
+  --text:#f2f4f8;--muted:#9aa3b2;
+  --blue:#d93a28;--blue-hover:#ef4e3a;--blue-soft:#ff8272;
+  --ok:#34d399;--bad:#f87171;--warn:#fbbf24;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.4px}
+
+
+nav .links{display:flex;gap:24px;color:var(--muted);font-size:15px}
+nav .links a:hover{color:var(--text)}
+nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;padding:9px 18px;font:600 15px inherit;font-family:inherit;cursor:pointer;color:#fff;background:var(--blue)}
+.btn:hover{background:var(--blue-hover)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--surface2)}
+:focus-visible{outline:2px solid var(--blue-soft);outline-offset:2px}
+.hero{text-align:center;padding:64px 0 28px}
+h1{font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:-.8px}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:18px;font-weight:500}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:36px auto 0;max-width:860px;overflow:hidden}
+.box .top{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px;border-bottom:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
+.pill{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 14px;font-weight:600;font-size:14px}
+.drop{padding:48px 24px 40px;text-align:center}
+.row{display:flex;gap:10px;max-width:620px;margin:0 auto 14px}
+.row input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 16px;height:56px;font:16px inherit;font-family:inherit}
+.row input::placeholder{color:#6b7280}
+.big{height:56px;padding:0 28px;font-size:17px;border-radius:8px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.hint a{color:var(--blue-soft);text-decoration:underline;cursor:pointer}
+#manual{display:none;max-width:620px;margin:16px auto 0}
+#manual textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:12px 16px;font:15px inherit;font-family:inherit;resize:vertical}
+#res{display:none;border-top:1px solid var(--line);padding:24px;text-align:left}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
+.sum b{font-size:18px;margin-right:6px}
+.tag{border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;border:1px solid}
+.t-ok{color:var(--ok);border-color:#14532d;background:#06201a}
+.t-bad{color:var(--bad);border-color:#7f1d1d;background:#220b0b}
+.t-warn{color:var(--warn);border-color:#78350f;background:#241a06}
+.claim{border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:14px 16px;margin-top:12px;background:var(--bg)}
+.claim.ok{border-left-color:var(--ok)}.claim.bad{border-left-color:var(--bad)}.claim.warn{border-left-color:var(--warn)}
+.claim .ts{color:var(--muted);font-size:13px}
+.claim p{margin:4px 0 8px}
+.claim small{color:var(--muted)}
+.claim small a{color:var(--blue-soft);text-decoration:underline}
+.demo{color:var(--muted);font-size:13px;margin-top:14px}
+.small{color:var(--muted);font-size:13px;text-align:center;margin:14px 0 0}
+.err{border:1px solid #7f1d1d;background:#220b0b;color:#fca5a5;border-radius:8px;padding:14px 16px}
+.note{color:var(--muted);font-size:13px;margin:12px 0 0}
+.why{margin:0 0 6px;color:var(--muted);font-size:15px}
+.src{display:block;margin-top:2px;word-break:break-all}
+.src a{color:var(--blue-soft);text-decoration:underline;font-size:13px}
+section.info{padding:56px 0 8px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+h2{font-size:28px;font-weight:800;letter-spacing:-.6px;line-height:1.25;margin:0}
+h3{font-size:18px;font-weight:700;letter-spacing:-.2px;margin:0 0 6px}
+.cols p,.faq p{color:var(--muted);margin:0}
+.ic{width:44px;height:44px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue-soft);font-weight:700;margin-bottom:14px}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--blue-soft);font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;color:var(--muted);font-size:14px}
+.fcols{display:flex;gap:56px;flex-wrap:wrap;margin-bottom:28px}
+.fcols div{display:flex;flex-direction:column;gap:8px}
+.fcols b{color:var(--text)}
+@media(max-width:760px){
+  nav .links{display:none}
+  .cols{grid-template-columns:1fr}
+  .row{flex-direction:column}
+  .big{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#">FactScope</a>
+  <div class="links"><a href="#cara">Cara kerja</a><a href="#faq">Tanya jawab</a></div>
+  <span class="sp"></span>
+  <a class="btn ghost" href="#">Masuk</a><a class="btn" href="#">Daftar</a>
+</nav></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Pemeriksa Fakta Video YouTube</h1>
+    <p>Tempel tautan video. FactScope mengambil klaim faktual di dalamnya dan mencocokkannya dengan sumber yang bisa kamu cek sendiri.</p>
+  </div>
+
+  <div class="box">
+    <div class="top"><span>Periksa</span><span class="pill">Video YouTube</span><span>menjadi</span><span class="pill">Laporan klaim</span></div>
+    <div class="drop">
+      <div class="row">
+        <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="Tautan video YouTube">
+        <button class="btn big" id="go">Periksa video</button>
+      </div>
+      <p class="hint">atau <a id="tm">tempel transkrip secara manual</a></p>
+      <div id="manual"><textarea id="tx" placeholder="Tempel transkrip video di sini"></textarea></div>
+      <p class="small">Gratis dipakai oleh siapa saja.</p>
+    </div>
+    <div id="res"></div>
+  </div>
+
+  <section class="info" id="cara">
+    <h2 style="text-align:center">Cara kerja</h2>
+    <div class="cols">
+      <div><div class="ic">1</div><h3>Tempel tautan</h3><p>Salin tautan video YouTube, lalu tempel di kolom di atas.</p></div>
+      <div><div class="ic">2</div><h3>Klaim ditandai</h3><p>FactScope membaca isi video dan menandai pernyataan yang bisa dicek, bukan opini.</p></div>
+      <div><div class="ic">3</div><h3>Baca hasilnya</h3><p>Setiap klaim diberi label dan tautan sumber, jadi kamu bisa memeriksanya sendiri.</p></div>
+    </div>
+  </section>
+
+  <section class="info" id="faq">
+    <h2 style="text-align:center;margin-bottom:20px">Pertanyaan umum</h2>
+    <div class="faq">
+      <details><summary>Seberapa bisa dipercaya hasilnya?</summary><p>FactScope tidak memberi vonis benar atau salah. Hasilnya menunjukkan apa kata sumber yang ditemukan, dan kamu bisa membuka sumbernya untuk memastikan.</p></details>
+      <details><summary>Kenapa video saya tidak terbaca?</summary><p>Biasanya karena video tidak punya teks otomatis. Tempel transkripnya lewat tautan di bawah kolom input.</p></details>
+      <details><summary>Perlu bayar?</summary><p>Tidak. FactScope gratis dipakai.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><b>FactScope</b><a href="#">Tentang</a><a href="#">Kontak</a></div>
+    <div><b>Produk</b><a href="#">Pemeriksa video</a></div>
+    <div><b>Bantuan</b><a href="#faq">Tanya jawab</a><a href="#">Kebijakan privasi</a></div>
+  </div>
+  <div>© 2026 FactScope. Prototipe portofolio.</div>
+</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+$('tm').onclick=function(){var m=$('manual');m.style.display=m.style.display==='block'?'none':'block'};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var L={didukung:['ok','t-ok','Didukung sumber'],bertentangan:['bad','t-bad','Bertentangan dengan sumber'],belum_cukup:['warn','t-warn','Bukti belum cukup']};
+function safe(u){return /^https?:\/\//i.test(u)}
+function render(d){
+  var r=$('res');r.textContent='';r.style.display='block';
+  if(!d.claims||!d.claims.length){r.appendChild(el('p','why','Tidak ditemukan klaim faktual yang bisa diperiksa di video ini.'));return}
+  var n={didukung:0,bertentangan:0,belum_cukup:0};d.claims.forEach(function(c){n[c.verdict]++});
+  var sum=el('div','sum');sum.appendChild(el('b',null,'Hasil analisis'));
+  Object.keys(n).forEach(function(k){if(n[k])sum.appendChild(el('span','tag '+L[k][1],n[k]+' '+L[k][2].toLowerCase()))});
+  r.appendChild(sum);
+  d.claims.forEach(function(c){
+    var v=L[c.verdict]||L.belum_cukup;var box=el('div','claim '+v[0]);
+    if(c.time)box.appendChild(el('span','ts',c.time));
+    box.appendChild(el('p',null,c.text));
+    box.appendChild(el('p','why',v[2]+'. '+(c.explanation||'')));
+    var sm=el('small');
+    (c.sources||[]).forEach(function(s){if(!safe(s.url))return;var w=el('span','src');var a=el('a',null,s.title||s.url);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';w.appendChild(a);sm.appendChild(w)});
+    box.appendChild(sm);r.appendChild(box);
+  });
+  if(d.truncated)r.appendChild(el('p','note','Video panjang: hanya bagian awal transkrip yang diperiksa.'));
+  r.appendChild(el('p','note','Hasil berdasarkan sumber yang ditemukan dan tidak menjamin kebenaran mutlak. Buka sumbernya untuk memastikan.'));
+}
+function fail(m){var r=$('res');r.textContent='';r.style.display='block';var e=el('div','err',m);r.appendChild(e)}
+var btn=$('go');
+btn.onclick=async function(){
+  var url=$('url').value.trim();
+  var man=$('manual').style.display==='block'?$('tx').value.trim():'';
+  if(!url&&!man){$('url').focus();return}
+  btn.disabled=true;btn.textContent='Memeriksa…';
+  var r=$('res');r.textContent='';r.style.display='block';r.appendChild(el('p','why','Mengambil transkrip dan mencari bukti. Ini bisa memakan waktu sekitar 20 sampai 40 detik.'));
+  try{
+    var resp=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(man?{transcript:man}:{url:url})});
+    var d=await resp.json().catch(function(){return {}});
+    if(!resp.ok)throw new Error(d.error||'Terjadi kesalahan. Coba lagi.');
+    render(d);
+  }catch(e){fail(e.message)}
+  finally{btn.disabled=false;btn.textContent='Periksa video'}
+};
+})();
+</script>
+</body>
+</html>
