@@ -7,11 +7,11 @@ Website cek fakta video YouTube. Tempel tautan, FactScope mengambil transkrip, m
 2. Buka terminal di folder ini, jalankan `npm install` lalu `npm start`.
 3. Buka http://localhost:3000
 
-API key Groq sudah ada di file `.env` (tersembunyi di Windows/Mac). Key ini hanya dibaca server, tidak pernah dikirim ke browser.
+Buat API key gratis di https://aistudio.google.com/apikey lalu tempel di file `.env` (tersembunyi di Windows/Mac): `GEMINI_API_KEY=...`. Key hanya dibaca server.
 
 ## Deploy ke Vercel
 Vercel TIDAK membaca file `.env` dari zip. Kamu tetap perlu satu langkah:
-Project Settings > Environment Variables > tambah `GROQ_API_KEY` dengan isi key kamu > Redeploy.
+Project Settings > Environment Variables > tambah `GEMINI_API_KEY` dengan isi key kamu > Redeploy.
 
 ## PENTING: keamanan key
 - Jangan upload folder ini ke GitHub tanpa `.gitignore` (sudah disediakan, `.env` terkecualikan).

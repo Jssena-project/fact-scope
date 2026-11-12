@@ -116,8 +116,6 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;colo
         <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="Tautan video YouTube">
         <button class="btn big" id="go">Periksa video</button>
       </div>
-      <p class="hint">atau <a id="tm">tempel transkrip secara manual</a></p>
-      <div id="manual"><textarea id="tx" placeholder="Tempel transkrip video di sini"></textarea></div>
       <p class="small">Gratis dipakai oleh siapa saja.</p>
     </div>
     <div id="res"></div>
@@ -136,7 +134,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;colo
     <h2 style="text-align:center;margin-bottom:20px">Pertanyaan umum</h2>
     <div class="faq">
       <details><summary>Seberapa bisa dipercaya hasilnya?</summary><p>FactScope tidak memberi vonis benar atau salah. Hasilnya menunjukkan apa kata sumber yang ditemukan, dan kamu bisa membuka sumbernya untuk memastikan.</p></details>
-      <details><summary>Kenapa video saya tidak terbaca?</summary><p>Biasanya karena video tidak punya teks otomatis. Tempel transkripnya lewat tautan di bawah kolom input.</p></details>
+      <details><summary>Kenapa video saya tidak bisa diperiksa?</summary><p>Video harus publik. Video privat atau tidak publik tidak bisa dibaca. Video yang sangat panjang juga bisa melewati batas kuota gratis.</p></details>
       <details><summary>Perlu bayar?</summary><p>Tidak. FactScope gratis dipakai.</p></details>
     </div>
   </section>
@@ -154,7 +152,6 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;colo
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-$('tm').onclick=function(){var m=$('manual');m.style.display=m.style.display==='block'?'none':'block'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var L={didukung:['ok','t-ok','Didukung sumber'],bertentangan:['bad','t-bad','Bertentangan dengan sumber'],belum_cukup:['warn','t-warn','Bukti belum cukup']};
 function safe(u){return /^https?:\/\//i.test(u)}
@@ -168,25 +165,23 @@ function render(d){
   d.claims.forEach(function(c){
     var v=L[c.verdict]||L.belum_cukup;var box=el('div','claim '+v[0]);
     if(c.time)box.appendChild(el('span','ts',c.time));
-    box.appendChild(el('p',null,c.text));
+    box.appendChild(el('p',null,(c.speaker?c.speaker+': ':'')+c.text));
     box.appendChild(el('p','why',v[2]+'. '+(c.explanation||'')));
     var sm=el('small');
     (c.sources||[]).forEach(function(s){if(!safe(s.url))return;var w=el('span','src');var a=el('a',null,s.title||s.url);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';w.appendChild(a);sm.appendChild(w)});
     box.appendChild(sm);r.appendChild(box);
   });
-  if(d.truncated)r.appendChild(el('p','note','Video panjang: hanya bagian awal transkrip yang diperiksa.'));
-  r.appendChild(el('p','note','Hasil berdasarkan sumber yang ditemukan dan tidak menjamin kebenaran mutlak. Buka sumbernya untuk memastikan.'));
+    r.appendChild(el('p','note','Hasil berdasarkan sumber yang ditemukan dan tidak menjamin kebenaran mutlak. Buka sumbernya untuk memastikan.'));
 }
 function fail(m){var r=$('res');r.textContent='';r.style.display='block';var e=el('div','err',m);r.appendChild(e)}
 var btn=$('go');
 btn.onclick=async function(){
   var url=$('url').value.trim();
-  var man=$('manual').style.display==='block'?$('tx').value.trim():'';
-  if(!url&&!man){$('url').focus();return}
+  if(!url){$('url').focus();return}
   btn.disabled=true;btn.textContent='Memeriksa…';
-  var r=$('res');r.textContent='';r.style.display='block';r.appendChild(el('p','why','Mengambil transkrip dan mencari bukti. Ini bisa memakan waktu sekitar 20 sampai 40 detik.'));
+  var r=$('res');r.textContent='';r.style.display='block';r.appendChild(el('p','why','Menonton video dan mencari bukti. Video panjang bisa memakan waktu 1 sampai 2 menit, jangan tutup halaman.'));
   try{
-    var resp=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(man?{transcript:man}:{url:url})});
+    var resp=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url})});
     var d=await resp.json().catch(function(){return {}});
     if(!resp.ok)throw new Error(d.error||'Terjadi kesalahan. Coba lagi.');
     render(d);
