@@ -1,28 +1,32 @@
-# FactScope
+# FactScope v2 (hibrida, hemat kuota)
 
-Website cek fakta video YouTube. Tempel tautan, FactScope mengambil transkrip, memilah klaim faktual, lalu mencari bukti dan memberi label.
+Pemeriksa fakta video YouTube: extension Chrome + backend di Vercel.
 
-## Jalankan di komputer
-1. Pasang Node.js 18 atau lebih baru.
-2. Buka terminal di folder ini, jalankan `npm install` lalu `npm start`.
-3. Buka http://localhost:3000
+## Cara kerja
 
-Buat API key gratis di https://aistudio.google.com/apikey lalu tempel di file `.env` (tersembunyi di Windows/Mac): `GEMINI_API_KEY=...`. Key hanya dibaca server.
+1. Extension mengambil transkrip dan mengirimnya ke `POST /api/analyze`.
+2. **Pilih klaim (tanpa AI)**: aturan mencari kalimat berisi angka, persen, tahun, lembaga, kata "penelitian/menurut/data", dan membuang opini/sapaan/promosi.
+3. **Cari bukti (tanpa API key)**: Wikipedia (id/en), PubMed untuk klaim kesehatan, dan Google Fact Check bila `FACTCHECK_API_KEY` diisi.
+4. **Menilai**:
+   - Bila ada key LLM gratis (Mistral/Groq/Cerebras/OpenRouter/Gemini), LLM hanya diberi klaim + cuplikan bukti (sekitar 1-2 ribu token per klaim, tanpa pencarian web) lalu memutuskan `didukung` / `bertentangan` / `belum_cukup`. Penyedia dirotasi otomatis saat kena batas kuota (429).
+   - Tanpa key sama sekali, sistem **tidak menebak**: semua klaim `belum_cukup` disertai sumber terkait. Kecocokan kata saja menyesatkan (artikel yang membantah klaim pun mirip kata-katanya).
+5. Hasil di-cache (30 hari bila dinilai AI, 3 hari bila mode aturan, dan otomatis dinilai ulang saat AI aktif). Satu video cukup dianalisis sekali untuk semua pengguna.
 
-## Deploy ke Vercel
-Vercel TIDAK membaca file `.env` dari zip. Kamu tetap perlu satu langkah:
-Project Settings > Environment Variables > tambah `GEMINI_API_KEY` dengan isi key kamu > Redeploy.
+## Pengaturan
 
-## PENTING: keamanan key
-- Jangan upload folder ini ke GitHub tanpa `.gitignore` (sudah disediakan, `.env` terkecualikan).
-- Key sempat dibagikan lewat chat. Sebaiknya buat key baru di console.groq.com/keys, hapus yang lama, lalu ganti isi `.env`.
+Salin `.env.example` ke `.env` (lokal) atau isi di Vercel > Settings > Environment Variables. Semua opsional. Cek status di `/api/health`.
 
-## Pengaturan model (opsional, di .env)
-- `EXTRACT_MODEL` (default `llama-3.3-70b-versatile`)
-- `VERIFY_MODEL` (default `groq/compound`, model dengan pencarian web). Jika error "model tidak tersedia", cek nama model terbaru di console.groq.com/docs/models.
+Nama model default bisa berubah di sisi penyedia; ganti lewat `MISTRAL_MODEL`, `GROQ_MODEL`, dst.
 
-## Batasan
-- Video tanpa caption atau yang diblokir YouTube: tempel transkrip manual.
-- Hanya sekitar 12.000 karakter pertama transkrip yang diperiksa, maksimal 4 klaim.
-- Hasil berbasis bukti yang ditemukan, bukan kebenaran mutlak.
-- Pembatas 10 permintaan per jam per IP bersifat sederhana (di memori).
+## Menjalankan
+
+```
+npm start      # server lokal
+npm test       # tes offline (tanpa internet/key)
+```
+
+## Catatan keamanan
+
+- Jangan commit `.env`. Jika key pernah terbagikan, cabut dan buat baru.
+- Endpoint analisis publik: transkrip palsu bisa mengisi cache suatu video. Pertimbangkan memverifikasi transkrip di sisi server atau membatasi penulisan cache.
+- Pembatas laju di memori tidak andal di serverless; gunakan Upstash untuk pembatas yang sungguhan.

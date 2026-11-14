@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;colo
 <body>
 <header><div class="wrap"><nav>
   <a class="logo" href="#">FactScope</a>
-  <div class="links"><a href="#cara">Cara kerja</a><a href="#faq">Tanya jawab</a></div>
+  <div class="links"><a href="#cara">Cara kerja</a><a href="#extension">Extension</a><a href="#faq">Tanya jawab</a></div>
   <span class="sp"></span>
   <a class="btn ghost" href="#">Masuk</a><a class="btn" href="#">Daftar</a>
 </nav></div></header>
@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;colo
         <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="Tautan video YouTube">
         <button class="btn big" id="go">Periksa video</button>
       </div>
-      <p class="small">Gratis dipakai oleh siapa saja.</p>
+      <p class="small" id="st">Gratis dipakai oleh siapa saja.</p>
     </div>
     <div id="res"></div>
   </div>
@@ -130,11 +130,21 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:36px 0 28px;colo
     </div>
   </section>
 
+  <section class="info" id="extension">
+    <h2 style="text-align:center">Pasang extension FactScope</h2>
+    <div class="cols">
+      <div><div class="ic">1</div><h3>Unduh</h3><p>Unduh file extension, lalu ekstrak (unzip) di komputermu.</p></div>
+      <div><div class="ic">2</div><h3>Aktifkan</h3><p>Buka chrome://extensions, nyalakan Developer mode, klik Load unpacked, lalu pilih folder hasil ekstrak.</p></div>
+      <div><div class="ic">3</div><h3>Pakai</h3><p>Buka video YouTube dan klik tombol FactScope di pojok kanan bawah.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a class="btn" href="/factscope-extension.zip" download>Unduh extension</a></p>
+  </section>
+
   <section class="info" id="faq">
     <h2 style="text-align:center;margin-bottom:20px">Pertanyaan umum</h2>
     <div class="faq">
       <details><summary>Seberapa bisa dipercaya hasilnya?</summary><p>FactScope tidak memberi vonis benar atau salah. Hasilnya menunjukkan apa kata sumber yang ditemukan, dan kamu bisa membuka sumbernya untuk memastikan.</p></details>
-      <details><summary>Kenapa video saya tidak bisa diperiksa?</summary><p>Video harus publik. Video privat atau tidak publik tidak bisa dibaca. Video yang sangat panjang juga bisa melewati batas kuota gratis.</p></details>
+      <details><summary>Kenapa video saya tidak bisa diperiksa?</summary><p>Video harus punya caption atau transkrip, termasuk caption otomatis. Video tanpa itu belum bisa dianalisis.</p></details>
       <details><summary>Perlu bayar?</summary><p>Tidak. FactScope gratis dipakai.</p></details>
     </div>
   </section>
@@ -155,8 +165,12 @@ var $=function(id){return document.getElementById(id)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var L={didukung:['ok','t-ok','Didukung sumber'],bertentangan:['bad','t-bad','Bertentangan dengan sumber'],belum_cukup:['warn','t-warn','Bukti belum cukup']};
 function safe(u){return /^https?:\/\//i.test(u)}
+function vid(u){var m=String(u).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:null}
+function hasExt(){return document.documentElement.getAttribute('data-factscope-ext')==='1'}
+function show(){var r=$('res');r.textContent='';r.style.display='block';return r}
 function render(d){
-  var r=$('res');r.textContent='';r.style.display='block';
+  var r=show();
+  if(d.title)r.appendChild(el('p','why',d.title));
   if(!d.claims||!d.claims.length){r.appendChild(el('p','why','Tidak ditemukan klaim faktual yang bisa diperiksa di video ini.'));return}
   var n={didukung:0,bertentangan:0,belum_cukup:0};d.claims.forEach(function(c){n[c.verdict]++});
   var sum=el('div','sum');sum.appendChild(el('b',null,'Hasil analisis'));
@@ -168,26 +182,49 @@ function render(d){
     box.appendChild(el('p',null,(c.speaker?c.speaker+': ':'')+c.text));
     box.appendChild(el('p','why',v[2]+'. '+(c.explanation||'')));
     var sm=el('small');
+    (c.factchecks||[]).forEach(function(f){if(!safe(f.url))return;var w=el('span','src');var a=el('a',null,'Sudah dicek '+f.publisher+(f.rating?': '+f.rating:''));a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';w.appendChild(a);sm.appendChild(w)});
     (c.sources||[]).forEach(function(s){if(!safe(s.url))return;var w=el('span','src');var a=el('a',null,s.title||s.url);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';w.appendChild(a);sm.appendChild(w)});
     box.appendChild(sm);r.appendChild(box);
   });
-    r.appendChild(el('p','note','Hasil berdasarkan sumber yang ditemukan dan tidak menjamin kebenaran mutlak. Buka sumbernya untuk memastikan.'));
+  r.appendChild(el('p','note','Hasil berdasarkan sumber yang ditemukan dan tidak menjamin kebenaran mutlak. Buka sumbernya untuk memastikan.'));
+  var share=location.origin+'/?v='+d.videoId;
+  var p=el('p','note','Tautan hasil: ');var a=el('a',null,share);a.href=share;a.style.color='var(--blue-soft)';p.appendChild(a);r.appendChild(p);
 }
-function fail(m){var r=$('res');r.textContent='';r.style.display='block';var e=el('div','err',m);r.appendChild(e)}
+function needExt(id){
+  var r=show();
+  r.appendChild(el('p','why','Video ini belum pernah dianalisis.'));
+  if(hasExt()){
+    r.appendChild(el('p','why','Extension sudah terpasang. Klik tombol di bawah, analisis akan jalan otomatis di YouTube.'));
+  }else{
+    r.appendChild(el('p','why','Untuk menganalisis video baru, pasang extension FactScope lebih dulu (gratis), lalu klik tombol di bawah.'));
+    var a1=el('a','btn ghost','Pasang extension');a1.href='#extension';a1.style.marginRight='10px';r.appendChild(a1);
+  }
+  var a=el('a','btn','Buka di YouTube dan analisis');a.href='https://www.youtube.com/watch?v='+id+'&factscope=1';a.target='_blank';a.rel='noopener';r.appendChild(a);
+}
+function fail(m){var r=show();r.appendChild(el('div','err',m))}
 var btn=$('go');
-btn.onclick=async function(){
-  var url=$('url').value.trim();
-  if(!url){$('url').focus();return}
-  btn.disabled=true;btn.textContent='Memeriksa…';
-  var r=$('res');r.textContent='';r.style.display='block';r.appendChild(el('p','why','Menonton video dan mencari bukti. Video panjang bisa memakan waktu 1 sampai 2 menit, jangan tutup halaman.'));
+async function lookup(id){
+  btn.disabled=true;btn.textContent='Mencari…';
   try{
-    var resp=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url})});
+    var resp=await fetch('/api/result?id='+encodeURIComponent(id));
+    if(resp.status===404){needExt(id);return}
     var d=await resp.json().catch(function(){return {}});
     if(!resp.ok)throw new Error(d.error||'Terjadi kesalahan. Coba lagi.');
     render(d);
   }catch(e){fail(e.message)}
   finally{btn.disabled=false;btn.textContent='Periksa video'}
+}
+btn.onclick=function(){
+  var u=$('url').value.trim();
+  if(!u){$('url').focus();return}
+  var id=vid(u);
+  if(!id){fail('Tempel tautan video YouTube yang valid.');return}
+  history.replaceState(null,'','/?v='+id);
+  lookup(id);
 };
+$('st').textContent=hasExt()?'Extension FactScope terpasang.':'Gratis dipakai oleh siapa saja.';
+var q=new URLSearchParams(location.search).get('v');
+if(q&&/^[\w-]{11}$/.test(q)){$('url').value='https://www.youtube.com/watch?v='+q;lookup(q)}
 })();
 </script>
 </body>

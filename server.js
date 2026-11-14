@@ -12,6 +12,8 @@ try {
 } catch (e) {}
 
 const handler = require('./api/analyze.js');
+const result = require('./api/result.js');
+const health = require('./api/health.js');
 const PORT = process.env.PORT || 3000;
 
 http.createServer((req, res) => {
@@ -24,7 +26,12 @@ http.createServer((req, res) => {
     });
     return;
   }
-  const file = path.join(__dirname, 'public', 'index.html');
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  if (req.url.startsWith('/api/health')) return health(req, res);
+  if (req.url.startsWith('/api/result')) return result(req, res);
+  const rel = decodeURIComponent(req.url.split('?')[0]);
+  let file = path.join(__dirname, 'public', rel === '/' ? 'index.html' : rel);
+  if (!file.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(file)) file = path.join(__dirname, 'public', 'index.html');
+  const types = { '.html': 'text/html; charset=utf-8', '.zip': 'application/zip' };
+  res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
   res.end(fs.readFileSync(file));
 }).listen(PORT, () => console.log('FactScope jalan di http://localhost:' + PORT));
