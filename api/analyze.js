@@ -1,8 +1,9 @@
-// FactScope backend v2 (hibrida): klaim dipilih dengan aturan, bukti dicari dari Wikipedia/PubMed (tanpa key),
-// LLM gratis (opsional, dirotasi) hanya untuk merapikan klaim dan menilai berdasarkan bukti.
+// FactScope backend v2 (hibrida): pernyataan dipilih dengan aturan, bukti dicari dari Wikipedia/PubMed (tanpa key),
+// LLM gratis (opsional, dirotasi) hanya untuk merapikan pernyataan dan menilai berdasarkan bukti.
 const store = require('./_store');
 const llm = require('./_llm');
-const { selectCandidates } = require('./_claims');
+const crypto = require('crypto');
+const { selectCandidates, tidy, sliceTranscript } = require('./_claims');
 const { gather } = require('./_evidence');
 const { refineClaims, judgeWithLlm, judgeByRules } = require('./_judge');
 
@@ -11,6 +12,12 @@ const MAX_CHARS = 120000;
 const TTL_FULL = 30 * 24 * 3600;
 const TTL_RULES = 3 * 24 * 3600; // hasil tanpa AI disimpan singkat supaya bisa dinilai ulang saat AI aktif
 const hits = new Map();
+
+function rangeOf(b) {
+  if (b.from == null || b.to == null) return null;
+  const f = Number(b.from), t = Number(b.to);
+  return Number.isFinite(f) && Number.isFinite(t) && f >= 0 && t > f && t - f <= 10800 ? { from: Math.floor(f), to: Math.floor(t) } : null;
+}
 
 function send(res, code, obj) {
   res.statusCode = code;
@@ -39,17 +46,25 @@ async function pool(items, n, fn) {
 async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { error: 'Gunakan metode POST.' });
   const b = req.body || {};
-  const id = String(b.videoId || '');
+  const isText = typeof b.text === 'string';
+  // mode teks: id dibuat dari isi teks ("tx_" + 8 karakter), jadi teks yang sama memakai cache yang sama
+  const id = isText ? 'tx_' + crypto.createHash('sha1').update(b.text.trim()).digest('base64url').slice(0, 8) : String(b.videoId || '');
   if (!/^[\w-]{11}$/.test(id)) return send(res, 400, { error: 'ID video tidak valid.' });
-  const key = 'fs:v1:' + id;
+  const range = isText ? null : rangeOf(b);
+  const spk = String(b.speaker || '').replace(/[<>]/g, '').trim().slice(0, 60);
+  const key = 'fs:v1:' + id + (range ? ':' + range.from + '-' + range.to : '');
 
   if (!b.force) {
     const hit = await store.get(key);
     // hasil mode aturan dinilai ulang otomatis bila AI sekarang sudah aktif
     if (hit && !(hit.engine && hit.engine.mode === 'aturan' && llm.available())) return send(res, 200, { ...hit, cached: true });
   }
-  let text = String(b.transcript || '').trim();
-  if (text.length < 200) return send(res, 400, { error: 'Transkrip terlalu pendek atau kosong.' });
+  let text = String((isText ? b.text : b.transcript) || '').trim();
+  if (range) {
+    text = sliceTranscript(text, range.from, range.to);
+    if (!text) return send(res, 400, { error: 'Tidak ada teks video pada rentang waktu itu.' });
+  }
+  if (text.length < (isText ? 40 : range ? 80 : 200)) return send(res, 400, { error: isText ? 'Teks terlalu pendek. Tempel minimal satu paragraf.' : 'Teks video terlalu pendek atau kosong.' });
 
   const ip = String(req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || 'x').split(',')[0].trim();
   if (rateLimited(ip)) return send(res, 429, { error: 'Terlalu banyak permintaan. Coba lagi dalam satu jam.' });
@@ -63,18 +78,19 @@ async function handler(req, res) {
     const used = new Set();
     let degraded = false;
 
-    // 1) pilih klaim: aturan dulu (gratis), LLM hanya merapikan kandidat bila tersedia
-    const cands = selectCandidates(text, 14);
-    let claims = cands.slice(0, MAX_CLAIMS).map((c) => ({ text: c.text, time: c.time, speaker: '' }));
+    // 1) pilih pernyataan: aturan dulu (gratis), LLM hanya merapikan kandidat bila tersedia
+    const cands = selectCandidates(text, 14, isText ? 1.5 : 2.5);
+    let claims = cands.slice(0, MAX_CLAIMS).map((c) => ({ text: tidy(c.text), time: c.time, speaker: '', queryId: '', queryEn: '' }));
     if (hasLlm && cands.length) {
       try {
         const r = await refineClaims(cands, MAX_CLAIMS);
         if (r.claims.length) { claims = r.claims; used.add(r.provider); }
       } catch (e) { degraded = true; console.error('refine gagal:', e.message); }
     }
+    claims.forEach((c) => { if (!c.speaker) c.speaker = spk; });
     claims.sort((a, b2) => String(a.time).localeCompare(String(b2.time), undefined, { numeric: true }));
 
-    // 2) cari bukti untuk semua klaim sekaligus (Wikipedia/PubMed, tanpa key)
+    // 2) cari bukti untuk semua pernyataan sekaligus (Wikipedia/PubMed, tanpa key)
     const evid = await Promise.all(claims.map((c) => gather(c).catch(() => ({ evidence: [], factchecks: [] }))));
 
     // 3) nilai: LLM bila ada dan bukti ada; selain itu aturan (tidak menebak)
@@ -98,13 +114,24 @@ async function handler(req, res) {
     const mode = out.some((x) => String(x.method).startsWith('llm:')) ? 'hibrida' : 'aturan';
     const result = {
       videoId: id,
-      title: String(b.title || '').slice(0, 200),
+      title: isText ? text.replace(/\s+/g, ' ').slice(0, 90) : String(b.title || '').slice(0, 200),
+      kind: isText ? 'teks' : 'video',
+      range, speaker: spk,
       analyzedAt: new Date().toISOString(),
       truncated,
       engine: { mode, llm: [...used] },
       claims: out,
     };
-    if (!degraded) await store.set(key, result, mode === 'hibrida' ? TTL_FULL : TTL_RULES);
+    if (!degraded) {
+      await store.set(key, result, mode === 'hibrida' ? TTL_FULL : TTL_RULES);
+      if (out.length && !range) {
+        const k = { ok: 0, bad: 0, warn: 0 };
+        out.forEach((x) => { k[x.verdict === 'didukung' ? 'ok' : x.verdict === 'bertentangan' ? 'bad' : 'warn']++; });
+        const list = ((await store.get('fs:recent')) || []).filter((x) => x.id !== id);
+        list.unshift({ id, title: result.title, kind: result.kind, at: result.analyzedAt, ...k });
+        await store.set('fs:recent', list.slice(0, 12), TTL_FULL);
+      }
+    }
     return send(res, 200, result);
   } catch (e) {
     console.error('analyze error:', e.status || '', e.message);

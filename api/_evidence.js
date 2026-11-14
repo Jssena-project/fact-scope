@@ -48,6 +48,18 @@ async function pubmed(query, limit = 2) {
   return out;
 }
 
+// TurnBackHoax (Mafindo): memakai API WordPress bila situsnya membukanya. Gagal = kosong (tidak mengganggu).
+async function turnBackHoax(query) {
+  if (!query) return [];
+  const u = new URL('https://turnbackhoax.id/wp-json/wp/v2/posts');
+  u.searchParams.set('search', query); u.searchParams.set('per_page', '2'); u.searchParams.set('_fields', 'title,link,excerpt');
+  const d = await http(u.toString());
+  if (!Array.isArray(d)) return [];
+  const strip = (h) => cut(String(h || '').replace(/<[^>]*>/g, ' ').replace(/&[#\w]+;/g, ' '), 600);
+  return d.filter((x) => x && x.link && /^https:\/\/(www\.)?turnbackhoax\.id\//.test(x.link))
+    .map((x) => ({ source: 'TurnBackHoax', title: strip(x.title && x.title.rendered), url: x.link, snippet: strip(x.excerpt && x.excerpt.rendered) }));
+}
+
 async function factChecks(text) {
   const key = process.env.FACTCHECK_API_KEY;
   if (!key) return [];
@@ -79,6 +91,7 @@ async function gather(claim) {
   if (hint === 'en') jobs.push(wikipedia(q, 'en'));
   else if (qEn) jobs.push(wikipedia(qEn, 'en'));
   if (HEALTH.test(claim.text) && (qEn || hint === 'en')) jobs.push(pubmed(qEn || q));
+  if (hint === 'id') jobs.push(turnBackHoax(q));
   const [fc, ...lists] = await Promise.all([factChecks(claim.text), ...jobs]);
   const seen = new Set();
   const evidence = [];
@@ -89,4 +102,4 @@ async function gather(claim) {
   return { evidence: evidence.slice(0, 5), factchecks: fc };
 }
 
-module.exports = { gather, wikipedia, pubmed, factChecks };
+module.exports = { turnBackHoax, gather, wikipedia, pubmed, factChecks };

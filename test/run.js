@@ -45,6 +45,12 @@ function call(handler, body) {
   assert(c.length >= 3, 'harus menemukan beberapa klaim');
   assert(!c.some((x) => /subscribe|kayaknya|menurut saya/i.test(x.text)), 'opini/sapaan harus terbuang');
   assert(c.some((x) => /278 juta/.test(x.text)), 'klaim angka harus terpilih');
+  const { clean } = require('../api/_claims');
+  assert.strictEqual(clean('0 detik[Musik] 0 detiktahun ini punya sejarah'), 'tahun ini punya sejarah');
+  assert.strictEqual(clean('tunggu 5 detik lagi ya'), 'tunggu 5 detik lagi ya');
+  const { fromEvents } = require('../api/transcript');
+  const tx = fromEvents([{ tStartMs: 0, segs: [{ utf8: 'halo semua' }] }, { tStartMs: 12000, segs: [{ utf8: 'ini dua' }] }, { tStartMs: 65000, segs: [{ utf8: 'menit satu' }] }]);
+  assert.strictEqual(tx, '[0:00] halo semua ini dua\n[1:05] menit satu');
   console.log('query:', buildQuery(c[0].text));
 
   // 1) Tanpa key sama sekali -> mode aturan, tidak menebak verdict

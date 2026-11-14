@@ -6,13 +6,31 @@ const SUPER = /\b(terbesar|terbanyak|tertinggi|terendah|termurah|termahal|pertam
 const OPINION = /\b(menurut saya|menurutku|kayaknya|sepertinya|kelihatannya|i think|i believe|in my opinion|subscribe|like dan|jangan lupa|halo|hai guys|selamat datang|welcome back|sponsor|link di deskripsi|terima kasih)\b/i;
 const MONEY = /(\brp\b|rupiah|dolar|dollar|euro|usd|\$)/i;
 
+// Bersihkan sisa penanda dari panel transkrip YouTube: "0 detiktahun ini", "[Musik]", "[Tepuk tangan]".
+// Label waktu asli menempel langsung ke kata berikutnya (tanpa spasi), sedangkan kalimat biasa ("5 detik lagi") ada spasi.
+function clean(s) {
+  return String(s)
+    .replace(/(?:\d+\s*jam,?\s*)?(?:\d+\s*menit,?\s*)?\d+\s*detik(?=[\p{L}\[])/giu, ' ')
+    .replace(/\[[^\]\n]{1,30}\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// rapikan kalimat lisan untuk ditampilkan: buang kata pengisi, huruf besar di awal, titik di akhir
+function tidy(s) {
+  let t = String(s).replace(/\b(nah|sih|deh|dong|lah|tuh|loh|kok|nih|eh|hmm|ehm)\b/gi, ' ').replace(/\s+/g, ' ').replace(/\s+([,.!?])/g, '$1').trim();
+  if (!t) return String(s).trim();
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  return /[.!?]$/.test(t) ? t : t + '.';
+}
+
 function parseTranscript(text) {
   const parts = String(text).split(/\n(?=\[\d)/);
   const segs = [];
   for (const p of parts) {
     const m = p.trim().match(/^\[([\d:]+)\]\s*([\s\S]*)$/);
-    if (m) segs.push({ time: m[1], body: m[2] });
-    else if (p.trim()) segs.push({ time: '', body: p.trim() });
+    const body = clean(m ? m[2] : p);
+    if (body) segs.push({ time: m ? m[1] : '', body });
   }
   return segs;
 }
@@ -99,10 +117,26 @@ function buildQuery(text, max = 7) {
   return top.map((x) => x.k.raw).join(' ');
 }
 
+// Tebak bahasa klaim. Pengguna utama berbahasa Indonesia, jadi 'en' hanya bila kata Inggris lebih dominan.
+const ID_W = /\b(yang|dan|di|ke|dari|untuk|dengan|pada|adalah|akan|juga|atau|karena|sebagai|dalam|oleh|sudah|telah|tidak|bukan|ini|itu|para|saat|jika|jumlah|menurut|mencapai|sebesar|tahun|persen|juta|miliar|penduduk|negara|pemerintah|orang|bisa|dapat|lebih)\b/gi;
+const EN_W = /\b(the|and|of|to|in|is|are|was|were|that|this|with|for|on|by|from|has|have|had|will|which|their|percent|million|billion|according)\b/gi;
 function langHint(text) {
-  return /\b(yang|dan|dengan|untuk|adalah|tidak|ini|itu|dari|pada|akan|karena)\b/i.test(text) ? 'id' : 'en';
+  const i = (String(text).match(ID_W) || []).length, e = (String(text).match(EN_W) || []).length;
+  return e > i ? 'en' : 'id';
 }
 
 const HEALTH = /\b(kesehatan|obat|vaksin|kanker|diabetes|penyakit|virus|bakteri|gizi|vitamin|jantung|tekanan darah|health|disease|cancer|vaccine|drug|vitamin|diet|covid|infection|symptom|gejala)\b/i;
 
-module.exports = { parseTranscript, selectCandidates, buildQuery, keywords, langHint, HEALTH, score };
+const toSec = (t) => String(t).split(':').reduce((a, n) => a * 60 + (Number(n) || 0), 0);
+// ambil hanya bagian transkrip yang beredar di rentang [from, to] detik. Kosong bila transkrip tak bertanda waktu.
+function sliceTranscript(text, from, to) {
+  const segs = parseTranscript(text).filter((x) => x.time);
+  const out = [];
+  segs.forEach((x, i) => {
+    const start = toSec(x.time), end = i + 1 < segs.length ? toSec(segs[i + 1].time) : Infinity;
+    if (end > from && start <= to) out.push('[' + x.time + '] ' + x.body);
+  });
+  return out.join('\n');
+}
+
+module.exports = { sliceTranscript, tidy, clean, parseTranscript, selectCandidates, buildQuery, keywords, langHint, HEALTH, score };
