@@ -34,13 +34,41 @@ async function getTranscript(id) {
   } catch (e) { return null; } finally { clearTimeout(to); }
 }
 
+// Cadangan: layanan transkrip pihak ketiga (Supadata, paket gratis 100 permintaan/bulan, butuh SUPADATA_API_KEY).
+// Alasannya: YouTube memblokir IP server (Vercel), sedangkan layanan itu memakai proxy residensial.
+const store = require('./_store');
+async function viaSupadata(id) {
+  const key = process.env.SUPADATA_API_KEY;
+  if (!key) return null;
+  const limit = Number(process.env.SUPADATA_LIMIT) || 95;           // sisakan sedikit dari kuota 100/bulan
+  const ck = 'fs:sd:' + new Date().toISOString().slice(0, 7);
+  const used = Number(await store.get(ck)) || 0;
+  if (used >= limit) return null;
+  await store.set(ck, used + 1, 40 * 24 * 3600);
+  const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    for (const path of ['/v1/youtube/transcript', '/v1/transcript']) {
+      const u = new URL('https://api.supadata.ai' + path);
+      u.searchParams.set('url', 'https://www.youtube.com/watch?v=' + id); u.searchParams.set('text', 'false');
+      const r = await fetch(u.toString(), { headers: { 'x-api-key': key }, signal: ctrl.signal });
+      if (r.status === 404) continue;
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (!Array.isArray(d.content)) return null;               // mis. tugas antrean (202): tidak didukung di sini
+      const transcript = fromEvents(d.content.map((x) => ({ tStartMs: Number(x.offset) || 0, segs: [{ utf8: x.text }] })));
+      return transcript.length > 200 ? { title: '', transcript, source: 'supadata' } : null;
+    }
+    return null;
+  } catch (e) { return null; } finally { clearTimeout(to); }
+}
+
 async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   const id = new URL(req.url, 'http://x').searchParams.get('id') || '';
   if (!/^[\w-]{11}$/.test(id)) { res.statusCode = 400; return res.end(JSON.stringify({ error: 'ID video tidak valid.' })); }
-  const out = await getTranscript(id);
+  const out = (await getTranscript(id)) || (await viaSupadata(id));
   if (!out) { res.statusCode = 404; return res.end(JSON.stringify({ error: 'transkrip_tidak_tersedia' })); }
   res.statusCode = 200; res.end(JSON.stringify(out));
 }
-module.exports = handler; module.exports.fromEvents = fromEvents;
+module.exports = handler; module.exports.fromEvents = fromEvents; module.exports.viaSupadata = viaSupadata;

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test/run.js && node test/range.test.js && node test/comments.test.js && node test/stale.test.js"
+    "test": "node test/run.js && node test/range.test.js && node test/comments.test.js && node test/stale.test.js && node test/transcript.test.js"
   },
   "dependencies": {},
   "engines": {

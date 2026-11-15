@@ -119,6 +119,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 @keyframes chin{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}@keyframes chout{to{opacity:0;transform:translateY(-45%)}}
 .gs{display:inline-block;margin-top:8px;color:var(--red2);text-decoration:underline;font-size:13px}
 .guide{margin-top:28px}.guide h3{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:26px;margin:0 0 6px}.guide ol{margin:10px 0 0;padding-left:20px;color:var(--muted)}.guide li{margin:4px 0}.guide code{background:var(--surface2);padding:1px 6px;border-radius:3px;color:var(--text);font-size:13px}
+.tick{overflow:hidden;margin-top:34px;padding:12px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.trk{display:flex;width:max-content;animation:tk 50s linear infinite;will-change:transform}
+.trk span{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:clamp(30px,5.2vw,68px);line-height:1.1;padding-right:.9em;white-space:nowrap}.trk span:nth-child(even){color:var(--red)}
+@keyframes tk{to{transform:translateX(-50%)}}.tick.off .trk{animation-play-state:paused}.lite .trk{animation-duration:90s}
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.vis{max-width:340px}nav .links{display:none}.nav-cta{margin-left:auto}.stats,.ws{grid-template-columns:repeat(2,1fr)}.stats>div:nth-child(3){border-left:0}.ws>div:nth-child(3){border-left:0}.sec{grid-template-columns:1fr}.vl{writing-mode:horizontal-tb;transform:none}.xb{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row input{grid-column:1/-1}.big{width:100%}.glow{display:none}.cta{padding:40px 24px}}
 @media(max-width:560px){.wrap{padding:0 16px}.hero{padding:36px 0 20px}.vis{max-width:290px}.vc{font-size:12px;padding:9px 12px}.sec{padding-top:34px;margin-top:40px}.stats>div{padding:20px 14px}.xr{grid-template-columns:1fr}.xr>div{border-left:0!important;border-top:1px solid var(--line)!important}.xr>div:first-child{border-top:0!important}.xl{padding:26px}.drop{padding:24px 14px 20px}#res{padding:18px 14px}.ws>div{padding:20px 14px 22px}.nav-cta{padding:12px 14px;font-size:12px}}
@@ -130,7 +134,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 <div class="pg" id="pg"></div>
 <header><div class="wrap"><nav>
   <a class="logo" href="#">FACTSCOPE</a>
-  <div class="links"><a href="#cara">Cara kerja</a><a href="#extension">Extension</a><a href="#faq">FAQ</a><a href="#komentar">Komentar</a></div>
+  <div class="links"><a href="#cara">How it works</a><a href="#extension">Extension</a><a href="#faq">FAQ</a><a href="#komentar">Comments</a></div>
   <button id="tt" aria-label="Ganti tema terang atau gelap">☀</button>
   <a class="btn nav-cta" href="#extension">Pasang extension ↗</a>
 </nav></div></header>
@@ -149,7 +153,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
       <svg class="badge" viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="var(--bg2)" stroke="var(--line)"/><text font-size="9" font-weight="700" textLength="272" lengthAdjust="spacing" fill="var(--text)"><textPath href="#cp">SUMBER JELAS · BISA DICEK · </textPath></text></svg>
     </div>
   </section>
-  <div class="rot" aria-hidden="true"><span id="rw"></span></div>
+  <div class="tick" aria-hidden="true"><div class="trk"><span>Sesuai dengan sumber</span><span>Berbeda dengan sumber</span><span>Belum bisa dipastikan</span><span>Cek fakta video YouTube</span><span>Periksa ucapan tokoh</span><span>Sumber bisa kamu buka sendiri</span><span>Ringan di HP dan laptop</span><span>Videomu tidak disimpan</span><span>Sesuai dengan sumber</span><span>Berbeda dengan sumber</span><span>Belum bisa dipastikan</span><span>Cek fakta video YouTube</span><span>Periksa ucapan tokoh</span><span>Sumber bisa kamu buka sendiri</span><span>Ringan di HP dan laptop</span><span>Videomu tidak disimpan</span></div></div>
 
   <div class="box" id="periksa">
     <div class="top"><span>Periksa</span><span class="pill">Video YouTube</span><span>menjadi</span><span class="pill">Hasil pemeriksaan</span></div>
@@ -164,11 +168,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 
   <div class="stats rv"><div><span class="num" data-n="3">0</span><small>Jenis hasil</small></div><div><span class="num" data-n="5">0</span><small>Pernyataan diperiksa per video</small></div><div><span class="num" data-n="0">0</span><small>Akun yang perlu dibuat</small></div><div><span class="num" data-n="2">0</span><small>Situs rujukan utama</small></div></div>
 
-  <section class="sec rv" id="hist" style="display:none"><div class="vl">Riwayat saya</div><div><div class="hist" id="hl"></div><button class="btn ghost" id="hclr" type="button" style="margin-top:14px">Hapus riwayat</button><p class="note">Disimpan hanya di perangkat ini, tidak dikirim ke server.</p></div></section>
+  <section class="sec rv" id="hist" style="display:none"><div class="vl">My history</div><div><div class="hist" id="hl"></div><button class="btn ghost" id="hclr" type="button" style="margin-top:14px">Hapus riwayat</button><p class="note">Disimpan hanya di perangkat ini, tidak dikirim ke server.</p></div></section>
 
-  <section class="sec rv" id="baru" style="display:none"><div class="vl">Baru diperiksa</div><div><div class="recent" id="recent"></div></div></section>
+  <section class="sec rv" id="baru" style="display:none"><div class="vl">Recent checks</div><div><div class="recent" id="recent"></div></div></section>
 
-  <section class="sec rv" id="cara"><div class="vl">Cara kerja</div><div>
+  <section class="sec rv" id="cara"><div class="vl">How it works</div><div>
     <h2>Dari tautan ke <span style="color:var(--red)">hasil pemeriksaan</span></h2>
     <div class="ws">
       <div><b>01</b><h3>Tempel tautan</h3><p>Salin tautan video dari YouTube, lalu tempel di kolom periksa. Di HP, tekan tombol Tempel.</p></div>
@@ -194,7 +198,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
       <details><summary>HP Android atau iPhone</summary><p>Tidak perlu extension. Buka website ini, tempel tautan video lalu tekan Periksa, atau pasang website sebagai aplikasi dan gunakan tombol Bagikan di aplikasi YouTube.</p></details>
     </div></div></section>
 
-  <section class="sec rv"><div class="vl">Prinsip kami</div><div><p class="q">Fakta bukan soal percaya. <em>Soal bisa dicek.</em></p><p class="lead" style="margin-top:22px;max-width:560px">FactScope tidak memberi vonis benar atau salah. Ia menunjukkan apa kata sumber yang ditemukan, dan kamu yang menilai.</p></div></section>
+  <section class="sec rv"><div class="vl">Our principle</div><div><p class="q">Fakta bukan soal percaya. <em>Soal bisa dicek.</em></p><p class="lead" style="margin-top:22px;max-width:560px">FactScope tidak memberi vonis benar atau salah. Ia menunjukkan apa kata sumber yang ditemukan, dan kamu yang menilai.</p></div></section>
 
   <section class="sec rv" id="faq"><div class="vl">FAQ</div><div class="faq">
     <details><summary>Seberapa akurat hasilnya?</summary><p>FactScope tidak memutuskan benar atau salah untukmu. Ia menunjukkan apa kata sumber yang ditemukan, dan menandai apakah penilaiannya dari AI atau hanya daftar sumber terkait. Selalu buka sumbernya untuk memastikan.</p></details>
@@ -204,7 +208,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
     <details><summary>Bisa dipakai di HP?</summary><p>Bisa. Buka website ini, tempel tautan video, lalu tekan Periksa. Extension hanya untuk browser laptop.</p></details>
   </div></section>
 
-  <section class="sec rv" id="komentar"><div class="vl">Komentar</div><div>
+  <section class="sec rv" id="komentar"><div class="vl">Comments</div><div>
     <h2>Laporkan bug atau beri saran <span style="color:var(--red)">(<span id="cn">0</span>)</span></h2>
     <div class="cform">
       <label>Nama<input id="cname" maxlength="40" placeholder="Masukkan nama kamu" autocomplete="off"></label>
@@ -275,12 +279,26 @@ async function manual(id,txt,b){
 }
 function mark(li,k){for(var i=0;i<li.length;i++)li[i].className=i<k?'done':i==k?'act':''}
 async function auto(id){
-  var r=show();r.appendChild(el('h3',null,'Memeriksa video…'));
-  var ul=el('ol','steps');['Mengambil teks video','Menemukan pernyataan faktual','Mencari bukti di sumber terbuka'].forEach(function(n){ul.appendChild(el('li',null,n))});
+  var r=show(),viaExt=hasExt();r.appendChild(el('h3',null,'Memeriksa video…'));
+  var ul=el('ol','steps');(viaExt?['Membuka video di latar belakang','Mengambil teks video','Mencari sumber untuk setiap pernyataan']:['Mengambil teks video','Menemukan pernyataan','Mencari sumber untuk setiap pernyataan']).forEach(function(n){ul.appendChild(el('li',null,n))});
   r.appendChild(ul);var li=ul.children;mark(li,0);
+  if(viaExt){
+    /* extension terpasang: tab YouTube dibuka diam-diam oleh extension, hasilnya dikirim balik ke sini */
+    var done=false,pt,t1,t2,h,n=0;
+    var fin=function(d,err){if(done)return;done=true;window.removeEventListener('message',h);clearInterval(pt);clearTimeout(t1);clearTimeout(t2);if(d)render(d);else needExt(id,err||'Extension tidak berhasil mengambil teks video. Pastikan video punya subtitle.')};
+    h=function(e){var m=e.data;if(e.source!==window||!m||m.source!=='factscope-ext'||m.id!==id)return;
+      if(m.ok&&m.data&&m.data.claims)fin(m.data);
+      else if(m.ok)fetch('/api/result?id='+id).then(function(x){return x.ok?x.json():null}).then(function(d){fin(d,'Hasil belum tersedia.')}).catch(function(){fin(null)});
+      else fin(null,m.error)};
+    window.addEventListener('message',h);
+    t1=setTimeout(function(){mark(li,1)},4000);t2=setTimeout(function(){mark(li,2)},12000);
+    pt=setInterval(async function(){n++;if(n>60){fin(null,'Waktu habis. Coba lagi, atau buka video langsung di YouTube.');return}try{var rs=await fetch('/api/result?id='+id);if(rs.ok)fin(await rs.json())}catch(e){}},3000);
+    window.postMessage({source:'factscope-site',type:'analyze',id:id},'*');
+    return;
+  }
   var tr=null;
   try{var t=await fetch('/api/transcript?id='+encodeURIComponent(id));if(t.ok)tr=await t.json()}catch(e){}
-  if(!tr||!tr.transcript){needExt(id,'Teks video tidak bisa diambil otomatis dari server (YouTube sering memblokirnya).');return}
+  if(!tr||!tr.transcript){needExt(id,'Teks video tidak bisa diambil otomatis dari server (YouTube sering memblokirnya). Pasang extension, atau tempel teks video manual.');return}
   mark(li,1);setTimeout(function(){mark(li,2)},2500);
   try{
     var rs=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:id,title:tr.title||'',transcript:tr.transcript})});
@@ -323,7 +341,7 @@ btn.onclick=function(){
   history.replaceState(null,'','/?v='+id);
   lookup(id);
 };
-$('st').textContent=hasExt()?'Extension FactScope terpasang.':'Gratis dipakai oleh siapa saja.';
+$('st').textContent=hasExt()?'Extension FactScope terpasang.':'Tempel tautan video lalu tekan Periksa.';
 fetch('/api/recent').then(function(x){return x.json()}).then(function(j){
   var it=(j.items||[]).filter(function(x){return /^[\w-]{11}$/.test(x.id)});if(!it.length)return;
   var g=$('recent');it.forEach(function(x){
@@ -379,13 +397,10 @@ function set(t){R.setAttribute('data-theme',t);try{localStorage.setItem('fs-them
 set(R.getAttribute('data-theme')||'dark');tt.onclick=function(){set(R.getAttribute('data-theme')==='dark'?'light':'dark')};
 var pg=document.getElementById('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 var hero=document.getElementById('atas'),gl=document.getElementById('glow');if(window.matchMedia&&matchMedia('(hover:hover)').matches){var raf=0;hero.addEventListener('mousemove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=hero.getBoundingClientRect();gl.style.setProperty('--mx',(e.clientX-r.left)+'px');gl.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
-if('IntersectionObserver'in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})});po.observe(hero);var rt=document.querySelector('.rot');if(rt)po.observe(rt)}
+if('IntersectionObserver'in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})});po.observe(hero);var rt=document.querySelector('.tick');if(rt)po.observe(rt)}
 var pst=document.getElementById('pst');pst.onclick=async function(){var u=document.getElementById('url');try{u.value=await navigator.clipboard.readText();u.focus()}catch(e){u.focus();u.select&&u.select()}};
 function count(el){var n=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var ns=document.querySelectorAll('.num');if('IntersectionObserver'in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);o.unobserve(e.target)}})},{threshold:.6});ns.forEach(function(n){o.observe(n)})}else ns.forEach(function(n){n.textContent=n.dataset.n});
-var rw=document.getElementById('rw'),PH=['Sesuai sumber','Berbeda dengan sumber','Belum bisa dipastikan','Sumber bisa dicek'],pi=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function showPh(){var t=PH[pi++%PH.length];rw.className='';rw.innerHTML='';t.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?'\u00a0':ch;s.style.animationDelay=(i*35)+'ms';rw.appendChild(s)});void rw.offsetWidth;rw.className='in';if(!still)setTimeout(function(){rw.className='out'},2400)}
-showPh();if(!still)setInterval(showPh,3000);
 })()</script>
 </body>
 </html>

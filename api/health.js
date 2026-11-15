@@ -9,6 +9,7 @@ module.exports = async function handler(req, res) {
     mode: llm.available() ? 'hibrida (aturan + LLM gratis)' : 'aturan saja (tanpa LLM: hanya mencari sumber, tidak menilai)',
     llm_aktif: llm.order(),
     factcheck_key_ada: !!process.env.FACTCHECK_API_KEY,
+    transkrip_cadangan: process.env.SUPADATA_API_KEY ? 'supadata aktif' : 'tidak diatur',
     penyimpanan: process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN ? 'upstash (permanen)' : 'memori (tidak permanen)',
   };
   try {
