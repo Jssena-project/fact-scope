@@ -2,6 +2,7 @@
 // LLM gratis (opsional, dirotasi) hanya untuk merapikan pernyataan dan menilai berdasarkan bukti.
 const store = require('./_store');
 const llm = require('./_llm');
+const { isStale } = require('./_cache');
 const crypto = require('crypto');
 const { selectCandidates, tidy, sliceTranscript } = require('./_claims');
 const { gather } = require('./_evidence');
@@ -48,7 +49,7 @@ async function handler(req, res) {
   const b = req.body || {};
   const isText = typeof b.text === 'string';
   // mode teks: id dibuat dari isi teks ("tx_" + 8 karakter), jadi teks yang sama memakai cache yang sama
-  const id = isText ? 'tx_' + crypto.createHash('sha1').update(b.text.trim()).digest('base64url').slice(0, 8) : String(b.videoId || '');
+  const id = isText ? 'tx_' + crypto.createHash('sha1').update(String(b.speaker || '').trim().slice(0, 60) + '\n' + b.text.trim()).digest('base64url').slice(0, 8) : String(b.videoId || '');
   if (!/^[\w-]{11}$/.test(id)) return send(res, 400, { error: 'ID video tidak valid.' });
   const range = isText ? null : rangeOf(b);
   const spk = String(b.speaker || '').replace(/[<>]/g, '').trim().slice(0, 60);
@@ -57,7 +58,7 @@ async function handler(req, res) {
   if (!b.force) {
     const hit = await store.get(key);
     // hasil mode aturan dinilai ulang otomatis bila AI sekarang sudah aktif
-    if (hit && !(hit.engine && hit.engine.mode === 'aturan' && llm.available())) return send(res, 200, { ...hit, cached: true });
+    if (hit && !isStale(hit)) return send(res, 200, { ...hit, cached: true });
   }
   let text = String((isText ? b.text : b.transcript) || '').trim();
   if (range) {

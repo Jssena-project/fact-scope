@@ -47,10 +47,10 @@ h1{font-size:clamp(58px,11vw,168px);line-height:.86;margin:0 0 22px}
 .go b{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:20px;transition:transform .3s}.go:hover b{transform:translateY(5px)}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .vis{position:relative;width:100%;max-width:470px;aspect-ratio:1;margin:0 auto}
-.circ{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--red2),var(--red) 62%);animation:float 7s ease-in-out infinite;box-shadow:0 40px 100px rgba(229,23,31,.4)}
+.circ{position:absolute;left:7%;top:7%;width:86%;height:0;padding-bottom:86%;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--red2),var(--red) 62%);animation:float 7s ease-in-out infinite;box-shadow:0 40px 100px rgba(229,23,31,.4)}
 @keyframes float{50%{transform:translateY(-14px)}}
-.vc{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px;box-shadow:0 18px 44px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
-.vc i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.vc{position:absolute;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px;box-shadow:0 18px 44px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
+.vc i{flex:0 0 26px;aspect-ratio:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
 .c1{top:12%;left:-5%}.c1 i{background:#16a34a}.c2{top:44%;right:-6%;animation-delay:-1.6s}.c2 i{background:#dc2626}.c3{bottom:10%;left:2%;animation-delay:-3.2s}.c3 i{background:#d97706}
 .badge{position:absolute;right:0;bottom:-2%;width:32%;animation:spin 20s linear infinite}
 .mq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:30px 0 0;white-space:nowrap}.mq div{display:inline-block;animation:mq 26s linear infinite;font-family:var(--hd);font-size:22px;letter-spacing:1px;text-transform:uppercase}.mq span{margin:0 18px}.mq em{font-style:normal;color:var(--red)}
@@ -113,10 +113,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 .contact{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:0 0 18px;color:var(--muted);font-size:14px}.contact b{font-family:var(--hd);font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--text);font-size:18px}
 #kl{display:flex;gap:16px;flex-wrap:wrap}#kl a{text-decoration:underline}#kl a:hover{color:var(--red)}
 .credit{text-align:center;margin:6px 0 0;padding:0 0 26px;color:var(--muted);font-size:13px}.credit b{color:var(--text);letter-spacing:.04em}
+.go2{animation:up .8s .7s both}.go2 svg{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(4px)}}
+.rot{border-block:1px solid var(--line);margin-top:30px;padding:26px 0;text-align:center;font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:clamp(28px,6.2vw,84px);line-height:1.1;min-height:1.6em;overflow:hidden}
+#rw span{display:inline-block;opacity:0}#rw.in span{animation:chin .5s cubic-bezier(.2,.8,.2,1) forwards}#rw.out span{animation:chout .4s ease forwards}
+@keyframes chin{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}@keyframes chout{to{opacity:0;transform:translateY(-45%)}}
+.gs{display:inline-block;margin-top:8px;color:var(--red2);text-decoration:underline;font-size:13px}
+.guide{margin-top:28px}.guide h3{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:26px;margin:0 0 6px}.guide ol{margin:10px 0 0;padding-left:20px;color:var(--muted)}.guide li{margin:4px 0}.guide code{background:var(--surface2);padding:1px 6px;border-radius:3px;color:var(--text);font-size:13px}
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.vis{max-width:340px}nav .links{display:none}.nav-cta{margin-left:auto}.stats,.ws{grid-template-columns:repeat(2,1fr)}.stats>div:nth-child(3){border-left:0}.ws>div:nth-child(3){border-left:0}.sec{grid-template-columns:1fr}.vl{writing-mode:horizontal-tb;transform:none}.xb{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row input{grid-column:1/-1}.big{width:100%}.glow{display:none}.cta{padding:40px 24px}}
 @media(max-width:560px){.wrap{padding:0 16px}.hero{padding:36px 0 20px}.vis{max-width:290px}.vc{font-size:12px;padding:9px 12px}.sec{padding-top:34px;margin-top:40px}.stats>div{padding:20px 14px}.xr{grid-template-columns:1fr}.xr>div{border-left:0!important;border-top:1px solid var(--line)!important}.xr>div:first-child{border-top:0!important}.xl{padding:26px}.drop{padding:24px 14px 20px}#res{padding:18px 14px}.ws>div{padding:20px 14px 22px}.nav-cta{padding:12px 14px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span{transform:none}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span{transform:none}#rw span{opacity:1!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -124,7 +130,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 <div class="pg" id="pg"></div>
 <header><div class="wrap"><nav>
   <a class="logo" href="#">FACTSCOPE</a>
-  <div class="links"><a href="#cara">Cara kerja</a><a href="#extension">Extension</a><a href="#faq">Tanya jawab</a><a href="#komentar">Komentar</a></div>
+  <div class="links"><a href="#cara">Cara kerja</a><a href="#extension">Extension</a><a href="#faq">FAQ</a><a href="#komentar">Komentar</a></div>
   <button id="tt" aria-label="Ganti tema terang atau gelap">☀</button>
   <a class="btn nav-cta" href="#extension">Pasang extension ↗</a>
 </nav></div></header>
@@ -135,7 +141,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
       <h1><span class="ln"><span>Cek fakta</span></span><span class="ln"><span>video</span></span><span class="ln"><span>YouTube</span></span></h1>
       <p class="sub">Ucapan di video dicek. <em>Sumbernya bisa kamu buka sendiri.</em></p>
       <p class="lead">Tempel tautan video. FactScope mencari pernyataan berisi fakta (angka, data, kejadian) di dalamnya, lalu mencocokkannya dengan sumber yang bisa kamu buka sendiri.</p>
-      <a class="go" href="#periksa"><b>↓</b>Mulai periksa</a>
+      <a class="btn go2" href="#periksa">Mulai periksa <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
     <div class="vis" aria-hidden="true">
       <div class="circ"></div>
@@ -143,14 +149,14 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
       <svg class="badge" viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="var(--bg2)" stroke="var(--line)"/><text font-size="9" font-weight="700" textLength="272" lengthAdjust="spacing" fill="var(--text)"><textPath href="#cp">SUMBER JELAS · BISA DICEK · </textPath></text></svg>
     </div>
   </section>
-  <div class="mq" aria-hidden="true"><div><span>Sesuai sumber <em>/</em></span><span>Berbeda dengan sumber <em>/</em></span><span>Belum bisa dipastikan <em>/</em></span><span>Sumber bisa dicek <em>/</em></span><span>Sesuai sumber <em>/</em></span><span>Berbeda dengan sumber <em>/</em></span><span>Belum bisa dipastikan <em>/</em></span><span>Sumber bisa dicek <em>/</em></span></div></div>
+  <div class="rot" aria-hidden="true"><span id="rw"></span></div>
 
   <div class="box" id="periksa">
     <div class="top"><span>Periksa</span><span class="pill">Video YouTube</span><span>menjadi</span><span class="pill">Hasil pemeriksaan</span></div>
     <div class="drop">
       <div class="row"><input id="url" name="fs-video-url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=..." aria-label="Tautan video YouTube"><button class="btn ghost big" id="pst" type="button">Tempel</button><button class="btn big" id="go">Periksa video</button></div>
-      <p class="small"><a href="#" id="tg" style="color:var(--red2);text-decoration:underline">Periksa teks atau berita (bukan video)</a> <span id="instw" style="display:none">· <a href="#" id="inst" style="color:var(--red2);text-decoration:underline">Pasang sebagai aplikasi</a></span></p>
-      <div id="tbox" style="display:none;max-width:660px;margin:8px auto 0;text-align:left"><textarea id="ttxt" placeholder="Tempel kalimat atau isi berita di sini…" style="width:100%;min-height:120px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:12px 14px;font:16px inherit;font-family:inherit;resize:vertical"></textarea><button class="btn" id="tgo" style="margin-top:10px">Periksa teks</button></div>
+      <p class="small"><a href="#" id="tg" style="color:var(--red2);text-decoration:underline">Periksa ucapan tokoh, berita, atau teks</a> <span id="instw" style="display:none">· <a href="#" id="inst" style="color:var(--red2);text-decoration:underline">Pasang sebagai aplikasi</a></span></p>
+      <div id="tbox" style="display:none;max-width:660px;margin:8px auto 0;text-align:left"><input id="tspk" maxlength="60" placeholder="Nama tokoh (opsional), misalnya nama pejabat" autocomplete="off" style="width:100%;margin-bottom:10px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:12px 14px;font:16px inherit;font-family:inherit"><textarea id="ttxt" placeholder="Tempel kata-kata atau transkrip ucapan di sini…" style="width:100%;min-height:120px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:12px 14px;font:16px inherit;font-family:inherit;resize:vertical"></textarea><button class="btn" id="tgo" style="margin-top:10px">Periksa teks</button></div>
       <p class="small" id="st">Tempel tautan video lalu tekan Periksa.</p>
     </div>
     <div id="res"></div>
@@ -171,21 +177,31 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
       <div><b>04</b><h3>Baca hasilnya</h3><p>Tiap pernyataan diberi label dan tautan sumber, jadi kamu bisa memeriksa sendiri.</p></div>
     </div></div></section>
 
-  <section class="sec rv" id="extension"><div class="vl">Extension</div><div class="xb">
+  <section class="sec rv" id="extension"><div class="vl">Extension</div><div><div class="xb">
     <div class="xl"><h2>Pasang extension</h2><a class="btn" href="/factscope-extension.zip" download>Unduh extension ↓</a></div>
     <div class="xr">
       <div><h3>1 · Unduh</h3><p>Unduh file extension, lalu ekstrak (unzip) di komputermu.</p></div>
       <div><h3>2 · Aktifkan</h3><p>Buka chrome://extensions, nyalakan Developer mode (Mode developer), klik Load unpacked (Muat yang belum dikemas), lalu pilih folder hasil ekstrak.</p></div>
       <div><h3>3 · Pakai</h3><p>Buka video YouTube dan klik tombol FactScope di pojok kanan bawah.</p></div>
-      <div><h3>4 · Pilih bagian</h3><p>Periksa hanya bagian saat seorang tokoh berbicara, dengan memilih rentang waktunya.</p></div>
+      <div><h3>4 · Pilih bagian</h3><p>Periksa hanya saat seorang tokoh berbicara: putar ke awal ucapannya, lalu tekan "5 menit ke depan". Tanpa mengetik.</p></div>
+    </div></div>
+    <div class="guide faq"><h3>Panduan per browser</h3>
+      <details open><summary>Chrome</summary><ol><li>Unduh extension di atas, lalu ekstrak (unzip) filenya.</li><li>Buka <code>chrome://extensions</code> di kolom alamat.</li><li>Nyalakan <b>Developer mode</b> (kanan atas).</li><li>Klik <b>Load unpacked</b>, lalu pilih <b>folder</b> hasil ekstrak (bukan file zip-nya).</li><li>Klik ikon puzzle di toolbar, lalu sematkan (pin) FactScope.</li></ol></details>
+      <details><summary>Microsoft Edge</summary><ol><li>Unduh dan ekstrak extension yang sama.</li><li>Buka <code>edge://extensions</code>.</li><li>Nyalakan <b>Developer mode</b> (panel kiri bawah).</li><li>Klik <b>Load unpacked</b> dan pilih folder hasil ekstrak.</li></ol></details>
+      <details><summary>Brave, Opera, Vivaldi</summary><ol><li>Browser ini berbasis Chromium, jadi langkahnya sama dengan Chrome.</li><li>Buka <code>brave://extensions</code>, <code>opera://extensions</code>, atau <code>vivaldi://extensions</code>.</li><li>Nyalakan mode developer, klik <b>Load unpacked</b>, pilih folder hasil ekstrak.</li></ol></details>
+      <details><summary>Firefox (eksperimental)</summary><ol><li><a href="/factscope-firefox.zip" download style="color:var(--red2);text-decoration:underline">Unduh versi Firefox</a> lalu ekstrak.</li><li>Buka <code>about:debugging#/runtime/this-firefox</code>.</li><li>Klik <b>Load Temporary Add-on</b>, lalu pilih file <code>manifest.json</code> di folder hasil ekstrak.</li><li>Buka <code>about:addons</code>, pilih FactScope, tab <b>Izin</b>, dan izinkan akses ke situs YouTube.</li><li>Pemasangan sementara: hilang saat Firefox ditutup. Versi ini belum teruji penuh.</li></ol></details>
+      <details><summary>Safari</summary><p>Belum didukung. Pakai website ini langsung lewat tautan video.</p></details>
+      <details><summary>HP Android atau iPhone</summary><p>Tidak perlu extension. Buka website ini, tempel tautan video lalu tekan Periksa, atau pasang website sebagai aplikasi dan gunakan tombol Bagikan di aplikasi YouTube.</p></details>
     </div></div></section>
 
   <section class="sec rv"><div class="vl">Prinsip kami</div><div><p class="q">Fakta bukan soal percaya. <em>Soal bisa dicek.</em></p><p class="lead" style="margin-top:22px;max-width:560px">FactScope tidak memberi vonis benar atau salah. Ia menunjukkan apa kata sumber yang ditemukan, dan kamu yang menilai.</p></div></section>
 
-  <section class="sec rv" id="faq"><div class="vl">Tanya jawab</div><div class="faq">
-    <details><summary>Seberapa bisa dipercaya hasilnya?</summary><p>Hasilnya menunjukkan apa kata sumber yang ditemukan, dan setiap pernyataan diberi tanda apakah dinilai AI atau hanya sumber terkait. Buka sumbernya untuk memastikan.</p></details>
-    <details><summary>Kenapa video saya tidak bisa diperiksa?</summary><p>Video harus punya subtitle (teks video), termasuk subtitle otomatis. Kalau tidak bisa diambil otomatis, kamu bisa menempel teks video secara manual.</p></details>
-    <details><summary>Perlu bayar?</summary><p>Tidak. FactScope gratis dipakai.</p></details>
+  <section class="sec rv" id="faq"><div class="vl">FAQ</div><div class="faq">
+    <details><summary>Seberapa akurat hasilnya?</summary><p>FactScope tidak memutuskan benar atau salah untukmu. Ia menunjukkan apa kata sumber yang ditemukan, dan menandai apakah penilaiannya dari AI atau hanya daftar sumber terkait. Selalu buka sumbernya untuk memastikan.</p></details>
+    <details><summary>Kenapa video saya tidak bisa diperiksa?</summary><p>Video perlu punya subtitle, termasuk subtitle otomatis. Kalau tidak bisa diambil otomatis, tempel teks videonya secara manual.</p></details>
+    <details><summary>Apakah gratis?</summary><p>Ya, FactScope gratis dipakai.</p></details>
+    <details><summary>Data apa yang disimpan?</summary><p>Hasil pemeriksaan (pernyataan dan sumbernya) disimpan di server supaya bisa dibuka lagi tanpa diperiksa ulang. Videonya sendiri tidak disimpan. Untuk teks yang ditempel, potongan awalnya tampil sebagai judul hasil. Riwayat pribadimu hanya ada di perangkatmu.</p></details>
+    <details><summary>Bisa dipakai di HP?</summary><p>Bisa. Buka website ini, tempel tautan video, lalu tekan Periksa. Extension hanya untuk browser laptop.</p></details>
   </div></section>
 
   <section class="sec rv" id="komentar"><div class="vl">Komentar</div><div>
@@ -202,9 +218,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 
   <div class="cta rv"><h2>Ada video yang meragukan?</h2><a class="btn" href="#atas">Cek sekarang ↑</a></div>
 </main>
-<div class="wrap"><footer><span>© 2026 FactScope. Prototipe portofolio.</span><span><a href="#faq">Tanya jawab</a></span></footer>
+<div class="wrap"><footer><span>© 2026 FactScope</span><span><a href="#faq">FAQ</a></span></footer>
 <div class="contact" id="kontak" style="display:none"><b>Kontak</b><div id="kl"></div></div>
-<p class="credit">Dibuat oleh <b>Surya Jagad Sasena</b></p></div>
+<p class="credit">Built by <b>jssena</b></p></div>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -235,7 +251,7 @@ function render(d){try{saveHist(d);paintHist()}catch(e){}
     var sm=el('small');
     (c.factchecks||[]).forEach(function(f){if(!safe(f.url))return;var w=el('span','src');var a=el('a',null,'Sudah dicek '+f.publisher+(f.rating?': '+f.rating:''));a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';w.appendChild(a);sm.appendChild(w)});
     (c.sources||[]).forEach(function(s){if(!safe(s.url))return;var w=el('span','src');var a=el('a',null,s.title||s.url);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';w.appendChild(a);sm.appendChild(w)});
-    box.appendChild(sm);
+    box.appendChild(sm);if(!(c.sources||[]).length&&!(c.factchecks||[]).length){var gl=el('a','gs','Cari sendiri di Google ↗');gl.href='https://www.google.com/search?q='+encodeURIComponent(c.text);gl.target='_blank';gl.rel='noopener';box.appendChild(gl)}
     var fb=el('button','fb','Penilaian ini keliru?');fb.onclick=function(){fb.disabled=true;fb.textContent='Terima kasih, sudah dicatat';fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:d.videoId,index:i})}).catch(function(){})};
     box.appendChild(fb);r.appendChild(box);
   });
@@ -319,7 +335,7 @@ fetch('/api/recent').then(function(x){return x.json()}).then(function(j){
 }).catch(function(){});
 async function checkText(t){
   var r=show();r.appendChild(el('div','scan'));r.appendChild(el('p','why','Mencari pernyataan dan sumber, mohon tunggu…'));
-  try{var rs=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+  try{var rs=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,speaker:($('tspk')||{}).value||''})});
     var d=await rs.json().catch(function(){return {}});if(!rs.ok)throw new Error(d.error||'Gagal memeriksa teks.');
     history.replaceState(null,'','/?v='+d.videoId);render(d)}catch(e){fail(e.message)}
 }
@@ -363,10 +379,13 @@ function set(t){R.setAttribute('data-theme',t);try{localStorage.setItem('fs-them
 set(R.getAttribute('data-theme')||'dark');tt.onclick=function(){set(R.getAttribute('data-theme')==='dark'?'light':'dark')};
 var pg=document.getElementById('pg');addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 var hero=document.getElementById('atas'),gl=document.getElementById('glow');if(window.matchMedia&&matchMedia('(hover:hover)').matches){var raf=0;hero.addEventListener('mousemove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=hero.getBoundingClientRect();gl.style.setProperty('--mx',(e.clientX-r.left)+'px');gl.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
-if('IntersectionObserver'in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})});po.observe(hero);po.observe(document.querySelector('.mq'))}
+if('IntersectionObserver'in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})});po.observe(hero);var rt=document.querySelector('.rot');if(rt)po.observe(rt)}
 var pst=document.getElementById('pst');pst.onclick=async function(){var u=document.getElementById('url');try{u.value=await navigator.clipboard.readText();u.focus()}catch(e){u.focus();u.select&&u.select()}};
 function count(el){var n=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var ns=document.querySelectorAll('.num');if('IntersectionObserver'in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);o.unobserve(e.target)}})},{threshold:.6});ns.forEach(function(n){o.observe(n)})}else ns.forEach(function(n){n.textContent=n.dataset.n});
+var rw=document.getElementById('rw'),PH=['Sesuai sumber','Berbeda dengan sumber','Belum bisa dipastikan','Sumber bisa dicek'],pi=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showPh(){var t=PH[pi++%PH.length];rw.className='';rw.innerHTML='';t.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?'\u00a0':ch;s.style.animationDelay=(i*35)+'ms';rw.appendChild(s)});void rw.offsetWidth;rw.className='in';if(!still)setTimeout(function(){rw.className='out'},2400)}
+showPh();if(!still)setInterval(showPh,3000);
 })()</script>
 </body>
 </html>
