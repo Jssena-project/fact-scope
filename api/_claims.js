@@ -89,13 +89,15 @@ function jaccard(a, b) {
   return u ? i / u : 0;
 }
 
-// kembalikan kandidat klaim terbaik (sudah dibuang yang mirip), urut skor tertinggi
+// kembalikan kandidat klaim terbaik (sudah dibuang yang mirip), urut skor tertinggi.
+// Setiap kandidat membawa kalimat sebelum/sesudahnya sebagai KONTEKS supaya maksudnya bisa dipahami.
 function selectCandidates(text, max = 12, minScore = 2.5) {
-  const cands = [];
+  const all = [], cands = [];
   for (const seg of parseTranscript(text)) {
     for (const s of splitSentences(seg.body)) {
+      all.push({ text: s, time: seg.time });
       const sc = score(s);
-      if (sc >= minScore) cands.push({ text: s, time: seg.time, score: sc });
+      if (sc >= minScore) cands.push({ text: s, time: seg.time, score: sc, idx: all.length - 1 });
     }
   }
   cands.sort((a, b) => b.score - a.score);
@@ -106,7 +108,11 @@ function selectCandidates(text, max = 12, minScore = 2.5) {
     picked.push({ ...c, _k: k });
     if (picked.length >= max) break;
   }
-  return picked.map(({ _k, ...rest }) => rest);
+  return picked.map(({ _k, idx, ...rest }) => ({
+    ...rest,
+    before: all.slice(Math.max(0, idx - 3), idx).map((x) => x.text),
+    after: all.slice(idx + 1, idx + 3).map((x) => x.text),
+  }));
 }
 
 // susun kueri pencarian pendek dari kalimat klaim

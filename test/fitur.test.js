@@ -11,7 +11,7 @@ const call = (h, req) => new Promise((ok) => { const res = { h: {}, setHeader(k,
   let r = await call(an, { method: 'POST', body: { text } });
   let b = JSON.parse(r.body); console.log('teks:', r.code, b.videoId, b.kind, b.claims.length, b.claims.map((c) => c.sources.map((s) => s.title)));
   assert(r.code === 200 && /^tx_/.test(b.videoId) && b.kind === 'teks' && b.claims.length >= 1);
-  assert(b.claims.some((c) => c.sources.some((s) => /TurnBackHoax/.test(s.title))), 'sumber TurnBackHoax');
+  assert(b.claims.some((c) => c.sources.some((s) => /turnbackhoax/i.test(s.title))), 'sumber TurnBackHoax');
   r = await call(an, { method: 'POST', body: { text: 'pendek' } }); assert(r.code === 400);
   const sh = require('../api/share.js');
   r = await call(sh, { url: '/?v=' + b.videoId, headers: { host: 'x.test' } });

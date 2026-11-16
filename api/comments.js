@@ -8,7 +8,7 @@ const oneLine = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ')
 const multi = (s, n) => String(s || '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
 
 module.exports = async function handler(req, res) {
-  if (req.method === 'GET') { const l = (await store.get(KEY)) || []; return send(res, 200, { items: l.slice(0, 100), total: l.length }); }
+  if (req.method === 'GET') { const l = (await store.get(KEY)) || []; return send(res, 200, { items: l.slice(0, 100), total: l.length, persistent: store.persistent }); }
   if (req.method === 'DELETE') {
     const tok = process.env.ADMIN_TOKEN;
     if (!tok || req.headers['x-admin-token'] !== tok) return send(res, 403, { error: 'Tidak diizinkan.' });

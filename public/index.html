@@ -123,10 +123,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
 .trk{display:flex;width:max-content;animation:tk 50s linear infinite;will-change:transform}
 .trk span{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:clamp(30px,5.2vw,68px);line-height:1.1;padding-right:.9em;white-space:nowrap}.trk span:nth-child(even){color:var(--red)}
 @keyframes tk{to{transform:translateX(-50%)}}.tick.off .trk{animation-play-state:paused}.lite .trk{animation-duration:90s}
+.tickwrap{position:relative}.pz{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:64px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg2);color:var(--text);font:700 11px/1 inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.pz:hover{border-color:var(--red)}.tick.paused .trk{animation-play-state:paused}
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.vis{max-width:340px}nav .links{display:none}.nav-cta{margin-left:auto}.stats,.ws{grid-template-columns:repeat(2,1fr)}.stats>div:nth-child(3){border-left:0}.ws>div:nth-child(3){border-left:0}.sec{grid-template-columns:1fr}.vl{writing-mode:horizontal-tb;transform:none}.xb{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row input{grid-column:1/-1}.big{width:100%}.glow{display:none}.cta{padding:40px 24px}}
 @media(max-width:560px){.wrap{padding:0 16px}.hero{padding:36px 0 20px}.vis{max-width:290px}.vc{font-size:12px;padding:9px 12px}.sec{padding-top:34px;margin-top:40px}.stats>div{padding:20px 14px}.xr{grid-template-columns:1fr}.xr>div{border-left:0!important;border-top:1px solid var(--line)!important}.xr>div:first-child{border-top:0!important}.xl{padding:26px}.drop{padding:24px 14px 20px}#res{padding:18px 14px}.ws>div{padding:20px 14px 22px}.nav-cta{padding:12px 14px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span{transform:none}#rw span{opacity:1!important}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span{transform:none}.trk{animation:tk 110s linear infinite!important}.tick.paused .trk{animation-play-state:paused!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -153,7 +154,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
       <svg class="badge" viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="var(--bg2)" stroke="var(--line)"/><text font-size="9" font-weight="700" textLength="272" lengthAdjust="spacing" fill="var(--text)"><textPath href="#cp">SUMBER JELAS · BISA DICEK · </textPath></text></svg>
     </div>
   </section>
-  <div class="tick" aria-hidden="true"><div class="trk"><span>Sesuai dengan sumber</span><span>Berbeda dengan sumber</span><span>Belum bisa dipastikan</span><span>Cek fakta video YouTube</span><span>Periksa ucapan tokoh</span><span>Sumber bisa kamu buka sendiri</span><span>Ringan di HP dan laptop</span><span>Videomu tidak disimpan</span><span>Sesuai dengan sumber</span><span>Berbeda dengan sumber</span><span>Belum bisa dipastikan</span><span>Cek fakta video YouTube</span><span>Periksa ucapan tokoh</span><span>Sumber bisa kamu buka sendiri</span><span>Ringan di HP dan laptop</span><span>Videomu tidak disimpan</span></div></div>
+  <div class="tickwrap"><div class="tick" aria-hidden="true"><div class="trk"><span>Sesuai dengan sumber</span><span>Berbeda dengan sumber</span><span>Belum bisa dipastikan</span><span>Cek fakta video YouTube</span><span>Periksa ucapan tokoh</span><span>Sumber bisa kamu buka sendiri</span><span>Ringan di HP dan laptop</span><span>Videomu tidak disimpan</span><span>Sesuai dengan sumber</span><span>Berbeda dengan sumber</span><span>Belum bisa dipastikan</span><span>Cek fakta video YouTube</span><span>Periksa ucapan tokoh</span><span>Sumber bisa kamu buka sendiri</span><span>Ringan di HP dan laptop</span><span>Videomu tidak disimpan</span></div></div><button class="pz" id="pz" type="button" aria-pressed="false" aria-label="Jeda atau putar teks yang bergerak">Jeda</button></div>
 
   <div class="box" id="periksa">
     <div class="top"><span>Periksa</span><span class="pill">Video YouTube</span><span>menjadi</span><span class="pill">Hasil pemeriksaan</span></div>
@@ -166,9 +167,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
     <div id="res"></div>
   </div>
 
-  <div class="stats rv"><div><span class="num" data-n="3">0</span><small>Jenis hasil</small></div><div><span class="num" data-n="5">0</span><small>Pernyataan diperiksa per video</small></div><div><span class="num" data-n="0">0</span><small>Akun yang perlu dibuat</small></div><div><span class="num" data-n="2">0</span><small>Situs rujukan utama</small></div></div>
+  <div class="stats rv"><div><span class="num" data-n="3">0</span><small>Jenis hasil</small></div><div><span class="num" data-n="5">0</span><small>Pernyataan diperiksa per video</small></div><div><span class="num" data-n="0">0</span><small>Akun yang perlu dibuat</small></div><div><span class="num" data-n="3">0</span><small>Tingkat kepercayaan sumber</small></div></div>
 
-  <section class="sec rv" id="hist" style="display:none"><div class="vl">My history</div><div><div class="hist" id="hl"></div><button class="btn ghost" id="hclr" type="button" style="margin-top:14px">Hapus riwayat</button><p class="note">Disimpan hanya di perangkat ini, tidak dikirim ke server.</p></div></section>
+  <section class="sec rv" id="hist" style="display:none"><div class="vl">My history</div><div><div class="hist" id="hl"></div><button class="btn ghost" id="hclr" type="button" style="margin-top:14px">Delete history</button><p class="note">Disimpan hanya di perangkat ini, tidak dikirim ke server.</p></div></section>
 
   <section class="sec rv" id="baru" style="display:none"><div class="vl">Recent checks</div><div><div class="recent" id="recent"></div></div></section>
 
@@ -176,8 +177,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;color:var
     <h2>Dari tautan ke <span style="color:var(--red)">hasil pemeriksaan</span></h2>
     <div class="ws">
       <div><b>01</b><h3>Tempel tautan</h3><p>Salin tautan video dari YouTube, lalu tempel di kolom periksa. Di HP, tekan tombol Tempel.</p></div>
-      <div><b>02</b><h3>Pernyataan dipilih</h3><p>Pernyataan yang bisa dicek dipisahkan dari opini dan basa-basi.</p></div>
-      <div><b>03</b><h3>Bukti dicari</h3><p>Setiap pernyataan dicocokkan dengan sumber terbuka seperti Wikipedia dan PubMed.</p></div>
+      <div><b>02</b><h3>Dipahami dulu</h3><p>Kalimat dibaca bersama konteksnya supaya maksudnya jelas, lalu dipisahkan dari opini dan basa-basi.</p></div>
+      <div><b>03</b><h3>Bukti dicari</h3><p>Maksud tiap kalimat dipahami dari konteks video, lalu dicari di web. Situs resmi, media besar, dan cek fakta diutamakan.</p></div>
       <div><b>04</b><h3>Baca hasilnya</h3><p>Tiap pernyataan diberi label dan tautan sumber, jadi kamu bisa memeriksa sendiri.</p></div>
     </div></div></section>
 
@@ -349,7 +350,7 @@ fetch('/api/recent').then(function(x){return x.json()}).then(function(j){
     var b=el('div','rb');b.appendChild(el('b',null,x.title||'Video YouTube'));
     var t=el('div','rt');[['t-ok',x.ok,'sesuai'],['t-bad',x.bad,'berbeda'],['t-warn',x.warn,'belum pasti']].forEach(function(k){if(k[1])t.appendChild(el('span','tag '+k[0],k[1]+' '+k[2]))});
     b.appendChild(t);a.appendChild(b);g.appendChild(a)});
-  $('baru').style.display='block';
+  $('baru').style.display='grid';
 }).catch(function(){});
 async function checkText(t){
   var r=show();r.appendChild(el('div','scan'));r.appendChild(el('p','why','Mencari pernyataan dan sumber, mohon tunggu…'));
@@ -361,13 +362,13 @@ $('tg').onclick=function(e){e.preventDefault();var b=$('tbox');b.style.display=b
 $('tgo').onclick=function(){var t=$('ttxt').value.trim();if(t.length<40){fail('Teks terlalu pendek. Tempel minimal satu paragraf.');return}checkText(t)};
 var qt=new URLSearchParams(location.search).get('t');
 if(qt){$('tbox').style.display='block';$('ttxt').value=qt.slice(0,1500);checkText(qt.slice(0,1500))}
-async function loadC(){try{var r=await fetch('/api/comments'),j=await r.json(),g=$('cl'),it=j.items||[];g.innerHTML='';$('cn').textContent=j.total||0;
+async function loadC(ex){try{var r=await fetch('/api/comments'),j=await r.json(),g=$('cl'),it=j.items||[];if(ex&&!it.some(function(x){return x.id===ex.id}))it=[ex].concat(it);g.innerHTML='';$('cn').textContent=Math.max(j.total||0,it.length);
   it.forEach(function(c){var d=el('div','cm'),h=el('div','ch');h.appendChild(el('b',null,c.n));if(c.k==='bug')h.appendChild(el('span','mt','Bug'));else if(c.k==='saran')h.appendChild(el('span','mt','Saran'));h.appendChild(el('small',null,new Date(c.at).toLocaleDateString('id-ID')));d.appendChild(h);d.appendChild(el('p',null,c.t));g.appendChild(d)});
   if(!it.length)g.appendChild(el('p','note','Belum ada komentar. Jadilah yang pertama.'))}catch(e){}}
 $('csend').onclick=async function(){var b=$('csend'),m=$('cmsg');m.textContent='';b.disabled=true;b.textContent='Mengirim…';
   try{var r=await fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('cname').value,text:$('ctext').value,type:$('ctype').value,website:$('cweb').value})});
     var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||'Gagal mengirim.');
-    $('ctext').value='';m.textContent='Terima kasih! Komentar kamu sudah terkirim.';loadC()}
+    $('ctext').value='';m.textContent='Terima kasih! Komentar kamu sudah terkirim.';loadC(j.item)}
   catch(e){m.textContent=e.message}finally{b.disabled=false;b.textContent='Kirim komentar'}};
 loadC();
 var q=new URLSearchParams(location.search).get('v');
@@ -376,7 +377,7 @@ var sp=new URLSearchParams(location.search),sv=vid((sp.get('url')||'')+' '+(sp.g
 if(!q&&sv){$('url').value='https://www.youtube.com/watch?v='+sv;lookup(sv)}
 function hist(){try{return JSON.parse(localStorage.getItem('fs-hist')||'[]')}catch(e){return []}}
 function saveHist(d){if(!d||!d.videoId)return;try{var l=hist().filter(function(x){return x.id!==d.videoId});l.unshift({id:d.videoId,t:String(d.title||'').slice(0,90),k:d.kind==='teks'?'teks':'video',at:Date.now()});localStorage.setItem('fs-hist',JSON.stringify(l.slice(0,20)))}catch(e){}}
-function paintHist(){var l=hist(),s=$('hist'),g=$('hl');g.innerHTML='';if(!l.length){s.style.display='none';return}s.style.display='block';l.forEach(function(x){var a=el('a','hi');a.href='/?v='+x.id;a.appendChild(el('b',null,x.t||(x.k==='teks'?'Teks / berita':'Video YouTube')));a.appendChild(el('small',null,new Date(x.at).toLocaleDateString('id-ID')));g.appendChild(a)})}
+function paintHist(){var l=hist(),s=$('hist'),g=$('hl');g.innerHTML='';if(!l.length){s.style.display='none';return}s.style.display='grid';l.forEach(function(x){var a=el('a','hi');a.href='/?v='+x.id;a.appendChild(el('b',null,x.t||(x.k==='teks'?'Teks / berita':'Video YouTube')));a.appendChild(el('small',null,new Date(x.at).toLocaleDateString('id-ID')));g.appendChild(a)})}
 $('hclr').onclick=function(){try{localStorage.removeItem('fs-hist')}catch(e){}paintHist()};
 paintHist();
 var dp=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('instw').style.display='inline'});
@@ -401,6 +402,7 @@ if('IntersectionObserver'in window){var po=new IntersectionObserver(function(es)
 var pst=document.getElementById('pst');pst.onclick=async function(){var u=document.getElementById('url');try{u.value=await navigator.clipboard.readText();u.focus()}catch(e){u.focus();u.select&&u.select()}};
 function count(el){var n=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var ns=document.querySelectorAll('.num');if('IntersectionObserver'in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);o.unobserve(e.target)}})},{threshold:.6});ns.forEach(function(n){o.observe(n)})}else ns.forEach(function(n){n.textContent=n.dataset.n});
+var pz=document.getElementById('pz'),tk=document.querySelector('.tick');if(pz&&tk)pz.onclick=function(){var p=tk.classList.toggle('paused');pz.textContent=p?'Putar':'Jeda';pz.setAttribute('aria-pressed',p?'true':'false')};
 })()</script>
 </body>
 </html>

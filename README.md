@@ -6,7 +6,7 @@ Pemeriksa fakta video YouTube: extension Chrome + backend di Vercel.
 
 1. Extension mengambil transkrip dan mengirimnya ke `POST /api/analyze`.
 2. **Pilih klaim (tanpa AI)**: aturan mencari kalimat berisi angka, persen, tahun, lembaga, kata "penelitian/menurut/data", dan membuang opini/sapaan/promosi.
-3. **Cari bukti (tanpa API key)**: Wikipedia (id/en), PubMed untuk klaim kesehatan, dan Google Fact Check bila `FACTCHECK_API_KEY` diisi.
+3. **Pahami lalu cari bukti**: AI membaca kalimat beserta konteksnya (dan judul video) untuk memahami maksudnya, lalu mencari di web. Sumber resmi, media besar, dan situs cek fakta diutamakan. Penyedia: Tavily atau Serper bila key diisi, selain itu Google News dan DuckDuckGo (terbatas). Google Fact Check opsional.
 4. **Menilai**:
    - Bila ada key LLM gratis (Mistral/Groq/Cerebras/OpenRouter/Gemini), LLM hanya diberi klaim + cuplikan bukti (sekitar 1-2 ribu token per klaim, tanpa pencarian web) lalu memutuskan `didukung` / `bertentangan` / `belum_cukup`. Penyedia dirotasi otomatis saat kena batas kuota (429).
    - Tanpa key sama sekali, sistem **tidak menebak**: semua klaim `belum_cukup` disertai sumber terkait. Kecocokan kata saja menyesatkan (artikel yang membantah klaim pun mirip kata-katanya).

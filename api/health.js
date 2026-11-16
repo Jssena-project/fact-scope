@@ -10,12 +10,13 @@ module.exports = async function handler(req, res) {
     llm_aktif: llm.order(),
     factcheck_key_ada: !!process.env.FACTCHECK_API_KEY,
     transkrip_cadangan: process.env.SUPADATA_API_KEY ? 'supadata aktif' : 'tidak diatur',
-    penyimpanan: process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN ? 'upstash (permanen)' : 'memori (tidak permanen)',
+    penyimpanan: require('./_store').persistent ? 'upstash (permanen)' : 'memori (TIDAK permanen: komentar, riwayat, dan hasil bisa hilang)',
   };
+  out.pencarian = process.env.TAVILY_API_KEY ? 'tavily' : process.env.SERPER_API_KEY ? 'serper' : 'tanpa key (Google News + DuckDuckGo, terbatas)';
   try {
-    const r = await fetch('https://id.wikipedia.org/w/api.php?action=query&format=json&list=search&srsearch=banjir&srlimit=1&origin=*');
-    out.wikipedia = r.ok ? 'terjangkau' : 'kode ' + r.status;
-  } catch (e) { out.wikipedia = 'tidak terjangkau'; }
+    const r = await fetch('https://news.google.com/rss/search?q=banjir&hl=id&gl=ID&ceid=ID:id');
+    out.google_news = r.ok ? 'terjangkau' : 'kode ' + r.status;
+  } catch (e) { out.google_news = 'tidak terjangkau'; }
   res.statusCode = 200;
   res.end(JSON.stringify(out, null, 2));
 };

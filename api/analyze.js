@@ -1,4 +1,4 @@
-// FactScope backend v2 (hibrida): pernyataan dipilih dengan aturan, bukti dicari dari Wikipedia/PubMed (tanpa key),
+// FactScope backend v2 (hibrida): pernyataan dipilih dengan aturan, dipahami dari konteks (AI), lalu bukti dicari di web (sumber terpercaya diutamakan),
 // LLM gratis (opsional, dirotasi) hanya untuk merapikan pernyataan dan menilai berdasarkan bukti.
 const store = require('./_store');
 const llm = require('./_llm');
@@ -80,19 +80,20 @@ async function handler(req, res) {
     let degraded = false;
 
     // 1) pilih pernyataan: aturan dulu (gratis), LLM hanya merapikan kandidat bila tersedia
+    const ctxTitle = isText ? '' : String(b.title || '').slice(0, 200);
     const cands = selectCandidates(text, 14, isText ? 1.5 : 2.5);
     let claims = cands.slice(0, MAX_CLAIMS).map((c) => ({ text: tidy(c.text), time: c.time, speaker: '', queryId: '', queryEn: '' }));
     if (hasLlm && cands.length) {
       try {
-        const r = await refineClaims(cands, MAX_CLAIMS);
-        if (r.claims.length) { claims = r.claims; used.add(r.provider); }
+        const r = await refineClaims(cands, MAX_CLAIMS, ctxTitle);
+        claims = r.claims; used.add(r.provider);          // bila AI tidak memahami satupun, hasilnya kosong (tidak memakai kalimat mentah)
       } catch (e) { degraded = true; console.error('refine gagal:', e.message); }
     }
     claims.forEach((c) => { if (!c.speaker) c.speaker = spk; });
     claims.sort((a, b2) => String(a.time).localeCompare(String(b2.time), undefined, { numeric: true }));
 
-    // 2) cari bukti untuk semua pernyataan sekaligus (Wikipedia/PubMed, tanpa key)
-    const evid = await Promise.all(claims.map((c) => gather(c).catch(() => ({ evidence: [], factchecks: [] }))));
+    // 2) cari bukti di web untuk semua pernyataan sekaligus
+    const evid = await Promise.all(claims.map((c) => gather({ ...c, title: ctxTitle }).catch(() => ({ evidence: [], factchecks: [] }))));
 
     // 3) nilai: LLM bila ada dan bukti ada; selain itu aturan (tidak menebak)
     const out = await pool(claims, 2, async (c, i) => {
@@ -112,7 +113,7 @@ async function handler(req, res) {
       }
     });
 
-    const mode = out.some((x) => String(x.method).startsWith('llm:')) ? 'hibrida' : 'aturan';
+    const mode = out.some((x) => String(x.method).startsWith('llm:')) || used.size ? 'hibrida' : 'aturan';   // AI dipakai memahami = hibrida, walau hasilnya kosong
     const result = {
       videoId: id,
       title: isText ? text.replace(/\s+/g, ' ').slice(0, 90) : String(b.title || '').slice(0, 200),

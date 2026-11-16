@@ -9,24 +9,27 @@ const TRANSCRIPT = [
   '[02:00] Gunung Everest adalah gunung tertinggi di dunia dengan ketinggian 8849 meter menurut survei tahun 2020',
 ].join('\n') + '\n' + 'x'.repeat(50);
 
-const calls = [];
+const calls = []; const queries = []; let refinePrompt = '';
 let llmMode = 'rotasi';
 global.fetch = async (url, opts = {}) => {
   const u = String(url);
   calls.push(u);
   const json = (obj, status = 200, headers = {}) => ({ ok: status < 400, status, headers: { get: (k) => headers[k.toLowerCase()] || null }, json: async () => obj, text: async () => JSON.stringify(obj) });
-  if (u.includes('wikipedia.org')) {
-    return json({ query: { pages: { 1: { title: 'Demografi Indonesia', index: 1, fullurl: 'https://id.wikipedia.org/wiki/Demografi_Indonesia', extract: 'Penduduk Indonesia sekitar 278 juta jiwa pada 2023.' } } } });
+  if (u.includes('news.google.com')) {
+    queries.push(decodeURIComponent((u.match(/[?&]q=([^&]+)/) || [])[1] || ''));
+    const xml = '<rss><channel><item><title>Penduduk Indonesia capai 278 juta jiwa - Kompas.com</title><link>https://news.google.com/rss/articles/abc</link><pubDate>Mon, 03 Jul 2023 07:00:00 GMT</pubDate><source url="https://www.kompas.com">Kompas.com</source></item><item><title>Obrolan forum soal penduduk</title><link>https://www.reddit.com/r/indonesia/x</link><source url="https://www.reddit.com">Reddit</source></item></channel></rss>';
+    return { ok: true, status: 200, json: async () => ({}), text: async () => xml };
   }
-  if (u.includes('eutils')) return json({ esearchresult: { idlist: [] } });
+  if (u.includes('turnbackhoax') || u.includes('duckduckgo')) return json([]);
   if (u.includes('mistral.ai')) return json({ error: { message: 'rate limit' } }, 429, { 'retry-after': '60' });
   if (u.includes('groq.com')) {
     const body = JSON.parse(opts.body);
     const prompt = body.messages[0].content;
     if (prompt.includes('KANDIDAT')) {
-      return json({ choices: [{ message: { content: '```json\n{"claims":[{"i":0,"text":"Penduduk Indonesia 278 juta jiwa pada 2023","speaker":"","q_id":"penduduk Indonesia 2023","q_en":"Indonesia population 2023"}]}\n```' } }] });
+      refinePrompt = prompt;
+      return json({ choices: [{ message: { content: '```json\n{"claims":[{"i":0,"text":"Penduduk Indonesia 278 juta jiwa pada 2023","speaker":"","topic":"jumlah penduduk","q1":"jumlah penduduk Indonesia 2023 BPS","q2":"Indonesia population 2023"}]}\n```' } }] });
     }
-    return json({ choices: [{ message: { content: '{"verdict":"didukung","explanation":"Wikipedia memuat angka yang sama.","used":[0]}' } }] });
+    return json({ choices: [{ message: { content: '{"verdict":"didukung","explanation":"Kompas melaporkan angka yang sama.","used":[0]}' } }] });
   }
   throw new Error('fetch tak terduga: ' + u);
 };
@@ -63,6 +66,7 @@ function call(handler, body) {
   assert.strictEqual(r.body.engine.mode, 'aturan');
   assert(r.body.claims.every((x) => x.verdict === 'belum_cukup'), 'tanpa AI tidak boleh menebak');
   assert(r.body.claims.some((x) => x.sources.length), 'harus menyodorkan sumber');
+  assert(r.body.claims.every((x) => x.sources.every((y) => !/reddit/.test(y.title))), 'sumber forum disaring');
 
   // 2) Mistral kena 429 -> otomatis pindah ke Groq
   process.env.MISTRAL_API_KEY = 'x'; process.env.GROQ_API_KEY = 'y';
@@ -72,6 +76,8 @@ function call(handler, body) {
   assert.strictEqual(r.body.engine.mode, 'hibrida');
   assert(r.body.engine.llm.includes('groq'));
   assert(r.body.claims.some((x) => x.verdict === 'didukung' && x.sources.length));
+  assert(/Sebelum:/.test(refinePrompt) && /KALIMAT:/.test(refinePrompt) && /berjudul|Sesudah:/.test(refinePrompt), 'AI diberi konteks sebelum/sesudah');
+  assert(queries.includes('jumlah penduduk Indonesia 2023 BPS'), 'kueri hasil pemahaman AI dipakai mencari: ' + JSON.stringify(queries));
 
   // 3) cache: panggilan kedua tidak memanggil jaringan lagi
   const n = calls.length;

@@ -1,6 +1,6 @@
 // Penyimpanan hasil analisis. Pakai Upstash Redis (gratis) bila diatur, kalau tidak pakai memori (tidak permanen).
-const U = process.env.UPSTASH_REDIS_REST_URL;
-const T = process.env.UPSTASH_REDIS_REST_TOKEN;
+const U = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const T = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const mem = new Map();
 
 async function cmd(args) {
@@ -30,4 +30,4 @@ async function set(key, value, ttlSec) {
   mem.set(key, { v: value, exp: Date.now() + ttlSec * 1000 });
 }
 
-module.exports = { get, set };
+module.exports = { get, set, persistent: !!(U && T) };
