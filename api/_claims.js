@@ -91,13 +91,13 @@ function jaccard(a, b) {
 
 // kembalikan kandidat klaim terbaik (sudah dibuang yang mirip), urut skor tertinggi.
 // Setiap kandidat membawa kalimat sebelum/sesudahnya sebagai KONTEKS supaya maksudnya bisa dipahami.
-function selectCandidates(text, max = 12, minScore = 2.5) {
-  const all = [], cands = [];
+function selectCandidates(text, max = 12, minScore = 2.5, title = '') {
+  const all = [], cands = [], tk = new Set(keywords(title).map((x) => x.low));
   for (const seg of parseTranscript(text)) {
     for (const s of splitSentences(seg.body)) {
       all.push({ text: s, time: seg.time });
       const sc = score(s);
-      if (sc >= minScore) cands.push({ text: s, time: seg.time, score: sc, idx: all.length - 1 });
+      if (sc >= minScore) { const ov = keywords(s).filter((x) => tk.has(x.low)).length; cands.push({ text: s, time: seg.time, score: sc + Math.min(3, ov * 1.5), idx: all.length - 1 }); }   // yang terkait judul video diutamakan
     }
   }
   cands.sort((a, b) => b.score - a.score);
@@ -112,7 +112,21 @@ function selectCandidates(text, max = 12, minScore = 2.5) {
     ...rest,
     before: all.slice(Math.max(0, idx - 3), idx).map((x) => x.text),
     after: all.slice(idx + 1, idx + 3).map((x) => x.text),
+    paragraph: all.slice(Math.max(0, idx - 6), idx + 5).map((x) => x.text).join(' ').slice(0, 1400),   // satu paragraf penuh bila konteks singkat belum cukup
   }));
+}
+
+// cuplikan seluruh video (awal + sampel merata) untuk memahami topik dan tokoh
+function sampleTranscript(text, maxChars = 4500) {
+  const sents = [];
+  for (const seg of parseTranscript(text)) for (const s of splitSentences(seg.body)) sents.push(s);
+  if (sents.join(' ').length <= maxChars) return sents.join(' ');
+  const out = []; let len = 0;
+  const head = Math.min(12, sents.length);
+  for (let i = 0; i < head; i++) { out.push(sents[i]); len += sents[i].length + 1; }
+  const rest = sents.slice(head), step = Math.max(1, Math.ceil(rest.length / Math.max(1, Math.floor((maxChars - len) / 140))));
+  for (let i = 0; i < rest.length && len < maxChars; i += step) { out.push(rest[i]); len += rest[i].length + 1; }
+  return out.join(' ').slice(0, maxChars);
 }
 
 // susun kueri pencarian pendek dari kalimat klaim
@@ -145,4 +159,4 @@ function sliceTranscript(text, from, to) {
   return out.join('\n');
 }
 
-module.exports = { sliceTranscript, tidy, clean, parseTranscript, selectCandidates, buildQuery, keywords, langHint, HEALTH, score };
+module.exports = { sampleTranscript, sliceTranscript, tidy, clean, parseTranscript, selectCandidates, buildQuery, keywords, langHint, HEALTH, score };

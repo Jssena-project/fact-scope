@@ -36,7 +36,7 @@ async function factChecks(text) {
 async function gather(claim) {
   const hint = langHint(claim.text);
   const qs = claim.queries && claim.queries.length ? claim.queries
-    : [buildQuery(claim.text, 7), claim.title ? buildQuery(claim.title, 3) + ' ' + buildQuery(claim.text, 4) : ''];
+    : (claim.title ? [buildQuery(claim.title, 3) + ' ' + buildQuery(claim.text, 5), buildQuery(claim.text, 7)] : [buildQuery(claim.text, 7)]);
   const [fc, web, hoax] = await Promise.all([factChecks(claim.text), searchWeb(qs, hint), hint === 'id' ? turnBackHoax(qs[0]) : Promise.resolve([])]);
   const seen = new Set(), evidence = [];
   for (const e of [...hoax, ...web.map((w) => ({ source: w.host, tier: w.tier, title: w.title, url: w.url, snippet: w.snippet }))]) {

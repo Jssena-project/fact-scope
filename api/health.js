@@ -1,6 +1,7 @@
 // GET /api/health -> status konfigurasi (tanpa membuka rahasia)
 const llm = require('./_llm');
 module.exports = async function handler(req, res) {
+  const testLlm = new URL(req.url || '/', 'http://x').searchParams.get('llm') === '1';
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   const out = {
@@ -17,6 +18,10 @@ module.exports = async function handler(req, res) {
     const r = await fetch('https://news.google.com/rss/search?q=banjir&hl=id&gl=ID&ceid=ID:id');
     out.google_news = r.ok ? 'terjangkau' : 'kode ' + r.status;
   } catch (e) { out.google_news = 'tidak terjangkau'; }
+  if (testLlm) {   // /api/health?llm=1 : uji sungguhan apakah key AI bekerja
+    try { const r = await llm.chat([{ role: 'user', content: 'Balas hanya dengan kata: OK' }], 8); out.uji_llm = { ok: true, penyedia: r.provider }; }
+    catch (e) { out.uji_llm = { ok: false, error: String(e.message).slice(0, 200) }; }
+  }
   res.statusCode = 200;
   res.end(JSON.stringify(out, null, 2));
 };

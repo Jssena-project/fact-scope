@@ -6,7 +6,7 @@ const { isStale } = require('./_cache');
 const crypto = require('crypto');
 const { selectCandidates, tidy, sliceTranscript } = require('./_claims');
 const { gather } = require('./_evidence');
-const { refineClaims, judgeWithLlm, judgeByRules } = require('./_judge');
+const { understand, judgeWithLlm, judgeByRules } = require('./_judge');
 
 const MAX_CLAIMS = Number(process.env.MAX_CLAIMS) || 5;
 const MAX_CHARS = 120000;
@@ -77,16 +77,16 @@ async function handler(req, res) {
   try {
     const hasLlm = llm.available();
     const used = new Set();
-    let degraded = false;
+    let degraded = false, understood = '';
 
     // 1) pilih pernyataan: aturan dulu (gratis), LLM hanya merapikan kandidat bila tersedia
     const ctxTitle = isText ? '' : String(b.title || '').slice(0, 200);
-    const cands = selectCandidates(text, 14, isText ? 1.5 : 2.5);
+    const cands = selectCandidates(text, 14, isText ? 1.5 : 2.5, ctxTitle);
     let claims = cands.slice(0, MAX_CLAIMS).map((c) => ({ text: tidy(c.text), time: c.time, speaker: '', queryId: '', queryEn: '' }));
     if (hasLlm && cands.length) {
       try {
-        const r = await refineClaims(cands, MAX_CLAIMS, ctxTitle);
-        claims = r.claims; used.add(r.provider);          // bila AI tidak memahami satupun, hasilnya kosong (tidak memakai kalimat mentah)
+        const r = await understand(cands, MAX_CLAIMS, ctxTitle, text);
+        claims = r.claims; understood = r.summary; r.providers.forEach((p) => used.add(p));          // bila AI tidak memahami satupun, hasilnya kosong (tidak memakai kalimat mentah)
       } catch (e) { degraded = true; console.error('refine gagal:', e.message); }
     }
     claims.forEach((c) => { if (!c.speaker) c.speaker = spk; });
@@ -122,6 +122,7 @@ async function handler(req, res) {
       analyzedAt: new Date().toISOString(),
       truncated,
       engine: { mode, llm: [...used] },
+      summary: understood,
       claims: out,
     };
     if (!degraded) {
