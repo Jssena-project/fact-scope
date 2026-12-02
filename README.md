@@ -1,32 +1,14 @@
-# FactScope v2 (hibrida, hemat kuota)
+# Surya Jagad Sasena | Portfolio
 
-Pemeriksa fakta video YouTube: extension Chrome + backend di Vercel.
+Personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
-## Cara kerja
+Based on [portofoliov2](https://github.com/RyHarJr/portofoliov2) by RyHarJr, used under the MIT License (see LICENSE).
 
-1. Extension mengambil transkrip dan mengirimnya ke `POST /api/analyze`.
-2. **Pilih klaim (tanpa AI)**: aturan mencari kalimat berisi angka, persen, tahun, lembaga, kata "penelitian/menurut/data", dan membuang opini/sapaan/promosi.
-3. **Pahami lalu cari bukti**: AI membaca kalimat beserta konteksnya (dan judul video) untuk memahami maksudnya, lalu mencari di web. Sumber resmi, media besar, dan situs cek fakta diutamakan. Penyedia: Tavily atau Serper bila key diisi, selain itu Google News dan DuckDuckGo (terbatas). Google Fact Check opsional.
-4. **Menilai**:
-   - Bila ada key LLM gratis (Mistral/Groq/Cerebras/OpenRouter/Gemini), LLM hanya diberi klaim + cuplikan bukti (sekitar 1-2 ribu token per klaim, tanpa pencarian web) lalu memutuskan `didukung` / `bertentangan` / `belum_cukup`. Penyedia dirotasi otomatis saat kena batas kuota (429).
-   - Tanpa key sama sekali, sistem **tidak menebak**: semua klaim `belum_cukup` disertai sumber terkait. Kecocokan kata saja menyesatkan (artikel yang membantah klaim pun mirip kata-katanya).
-5. Hasil di-cache (30 hari bila dinilai AI, 3 hari bila mode aturan, dan otomatis dinilai ulang saat AI aktif). Satu video cukup dianalisis sekali untuk semua pengguna.
-
-## Pengaturan
-
-Salin `.env.example` ke `.env` (lokal) atau isi di Vercel > Settings > Environment Variables. Semua opsional. Cek status di `/api/health`.
-
-Nama model default bisa berubah di sisi penyedia; ganti lewat `MISTRAL_MODEL`, `GROQ_MODEL`, dst.
-
-## Menjalankan
-
-```
-npm start      # server lokal
-npm test       # tes offline (tanpa internet/key)
-```
-
-## Catatan keamanan
-
-- Jangan commit `.env`. Jika key pernah terbagikan, cabut dan buat baru.
-- Endpoint analisis publik: transkrip palsu bisa mengisi cache suatu video. Pertimbangkan memverifikasi transkrip di sisi server atau membatasi penulisan cache.
-- Pembatas laju di memori tidak andal di serverless; gunakan Upstash untuk pembatas yang sungguhan.
+## Setup
+1. `npm install`
+2. Put your CV at `public/Surya_Jagad_Sasena_CV.pdf`
+3. Environment variables (Vercel > Settings > Environment Variables):
+   - `GROQ_API_KEY` for the AI assistant
+   - `EMAIL_USER` and `EMAIL_PASS` (Gmail app password) for the contact form, optional
+   - `NEXT_PUBLIC_BASE_URL` your final site URL
+4. `npm run dev`, or deploy to Vercel
