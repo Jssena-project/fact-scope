@@ -1,0 +1,22 @@
+{
+  "functions": {
+    "api/analyze.js": {
+      "maxDuration": 120
+    },
+    "api/share.js": {
+      "includeFiles": "public/index.html"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "destination": "/api/share"
+    }
+  ]
+}

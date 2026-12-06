@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy & Disclaimer – FactScope</title>
+<meta name="description" content="Data apa yang diproses FactScope, ke mana dikirim, berapa lama disimpan, dan batas hasil pemeriksaannya.">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("fs-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"))}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--text:#f4f4f2;--muted:#a3a3ab;--line:rgba(255,255,255,.14);--red:#e5171f;--red2:#ff4d3d;--hd:"Anton",Impact,"Arial Narrow",sans-serif}
+[data-theme=light]{color-scheme:light;--bg:#f6f5f2;--bg2:#fff;--text:#0b0b0c;--muted:#55555d;--line:rgba(0,0,0,.15);--red2:#e5171f}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--red2);text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--hd);font-size:24px;letter-spacing:1px;color:var(--text);text-decoration:none}
+.back{font-size:14px;text-decoration:none;color:var(--muted)}.back:hover{color:var(--text)}
+h1{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:clamp(40px,8vw,72px);line-height:.95;margin:44px 0 10px}
+h2{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:28px;margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+p,li{color:var(--muted)}li{margin:4px 0}b,strong{color:var(--text)}
+.lead{font-size:18px}.box{border:1px solid var(--line);border-left:4px solid var(--red);background:var(--bg2);border-radius:4px;padding:14px 18px;margin:18px 0}.box p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{text-align:left;border:1px solid var(--line);padding:9px 11px;vertical-align:top;color:var(--muted)}th{color:var(--text);background:var(--bg2)}
+.tw{overflow-x:auto}.upd{font-size:13px;color:var(--muted)}footer{margin:56px 0 30px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">FACTSCOPE</a><a class="back" href="/">Kembali ke beranda</a></div></header>
+<main class="wrap">
+<h1>Privacy &amp; Disclaimer</h1>
+<p class="upd">Terakhir diperbarui: 28 November 2026</p>
+<p class="lead">FactScope membantu membandingkan ucapan di video atau teks dengan sumber yang bisa dibuka sendiri. Halaman ini menjelaskan data apa yang diproses, ke mana dikirim, dan batas dari hasilnya.</p>
+<div class="box"><p><b>Intinya:</b> hasil FactScope dibuat otomatis dan <b>bisa salah</b>. Anggap sebagai petunjuk awal, lalu buka sumbernya dan nilai sendiri. Kami tidak memakai pelacak iklan atau analitik, dan videonya sendiri tidak disimpan.</p></div>
+
+<h2>Data yang diproses</h2>
+<ul>
+<li><b>Video YouTube:</b> ID video, teks video (subtitle/transkrip) yang dikirim extension atau website, dan judul video yang diambil dari YouTube. Teks video <b>diproses lalu tidak disimpan</b>; yang disimpan hanya hasilnya.</li>
+<li><b>Teks yang ditempel:</b> diproses dengan cara yang sama. Teksnya tidak disimpan, tetapi pernyataan hasil olahannya disimpan dan bisa dibuka oleh siapa pun yang memiliki tautannya.</li>
+<li><b>Pilihan Anda:</b> nama tokoh (opsional), rentang waktu, dan jumlah pernyataan yang diperiksa.</li>
+<li><b>Komentar:</b> nama, jenis, isi komentar, dan waktu. Semua ini <b>tampil publik</b>. Jangan menulis data pribadi.</li>
+<li><b>Laporan "Penilaian ini keliru?":</b> hanya ID video dan nomor pernyataan, tanpa identitas.</li>
+<li><b>Pembatasan penggunaan:</b> alamat IP diubah menjadi kode acak (hash) untuk menghitung batas per jam. IP mentah tidak kami simpan.</li>
+<li><b>Statistik pemakaian:</b> hanya penghitung agregat per hari (misalnya jumlah analisis), tanpa ID video dan tanpa data pribadi.</li>
+</ul>
+
+<h2>Pihak ketiga yang menerima data</h2>
+<p>Untuk bekerja, sebagian data dikirim ke layanan berikut. Masing-masing punya kebijakan privasinya sendiri.</p>
+<div class="tw"><table>
+<tr><th>Layanan</th><th>Menerima apa</th><th>Untuk apa</th></tr>
+<tr><td>Penyedia AI (Groq, Mistral, Cerebras, OpenRouter, atau Google Gemini, tergantung konfigurasi)</td><td>Judul, cuplikan teks video (hingga sekitar 4.500 karakter untuk ringkasan, dan kalimat beserta paragraf sekitarnya), pernyataan, dan cuplikan sumber</td><td>Memahami dan menilai pernyataan</td></tr>
+<tr><td>Pencarian web (Tavily, Serper, Google News, DuckDuckGo)</td><td>Kata kunci pencarian dari pernyataan</td><td>Mencari sumber</td></tr>
+<tr><td>YouTube (oEmbed)</td><td>ID video</td><td>Memverifikasi judul video</td></tr>
+<tr><td>Layanan transkrip cadangan (Supadata), bila diaktifkan</td><td>ID video</td><td>Mengambil teks video saat server diblokir</td></tr>
+<tr><td>Google Fact Check, TurnBackHoax, bila diaktifkan</td><td>Teks pernyataan atau kata kuncinya</td><td>Mencari hasil cek fakta yang sudah ada</td></tr>
+<tr><td>Google Fonts</td><td>Alamat IP Anda, saat memuat huruf</td><td>Menampilkan tipografi</td></tr>
+<tr><td>Vercel (hosting)</td><td>Permintaan ke server</td><td>Menjalankan situs. Platform ini dapat mencatat log standar, termasuk IP</td></tr>
+</table></div>
+
+<h2>Yang disimpan di perangkat Anda</h2>
+<ul>
+<li><b>Website:</b> riwayat pemeriksaan (20 terakhir), tema, pilihan status yang ditampilkan, dan jumlah pernyataan, di penyimpanan browser (localStorage). Tidak dikirim ke server. Hapus lewat tombol <i>Delete history</i> atau bersihkan data situs.</li>
+<li><b>Extension:</b> pengaturan, riwayat, dan pilihan tampilan di penyimpanan extension. Extension membaca halaman YouTube hanya untuk mengambil teks video dan menampilkan panel hasil. Ia juga bisa membuka tab YouTube di latar belakang atas permintaan website FactScope, lalu menutupnya. Izin yang dipakai: <code>activeTab</code>, <code>contextMenus</code>, <code>storage</code>, dan akses ke situs FactScope.</li>
+</ul>
+
+<h2>Berapa lama disimpan di server</h2>
+<ul>
+<li>Hasil pemeriksaan: sampai 30 hari (3 hari bila dihasilkan tanpa AI).</li>
+<li>Daftar "Recent checks" di beranda: hanya video, sampai 12 item terbaru.</li>
+<li>Komentar: 200 terbaru, sampai 1 tahun.</li>
+<li>Laporan "keliru": sampai 90 hari.</li>
+<li>Statistik harian: sampai 45 hari. Penghitung batas penggunaan: sekitar satu jam.</li>
+</ul>
+
+<h2>Penghapusan data</h2>
+<p>Untuk meminta komentar atau hasil dihapus, hubungi pemilik lewat bagian Kontak atau kolom komentar di beranda, dengan menyebut tautan hasilnya. Kami akan menghapusnya sejauh data itu ada di server kami. Data di layanan pihak ketiga tunduk pada kebijakan mereka.</p>
+
+<h2>Disclaimer hasil</h2>
+<ul>
+<li><b>Bisa salah.</b> Subtitle otomatis bisa salah dengar, AI bisa salah paham, dan pencarian bisa melewatkan sumber penting.</li>
+<li><b>"Sesuai dengan sumber" bukan berarti benar</b>, dan <b>"Berbeda dengan sumber" bukan berarti salah.</b> Artinya hanya: pernyataan itu cocok atau tidak cocok dengan sumber yang ditemukan, yang sendirinya bisa keliru atau usang.</li>
+<li><b>"Belum bisa dipastikan"</b> berarti bukti yang ditemukan tidak cukup, bukan berarti pernyataan itu keliru.</li>
+<li><b>Nama tokoh</b> diisi pengguna. FactScope tidak mengenali siapa yang berbicara dan tidak memverifikasinya. Pastikan bagian video yang diperiksa memang ucapan orang tersebut.</li>
+<li>Sumber yang tampil milik pihak lain. Kami tidak bertanggung jawab atas isinya dan tidak berafiliasi dengan YouTube, Google, atau penyedia layanan di atas.</li>
+<li>Hasil bukan nasihat hukum, medis, keuangan, atau profesional lainnya, dan jangan dijadikan satu-satunya dasar keputusan penting.</li>
+</ul>
+
+<h2>Koreksi</h2>
+<p>Bila menemukan hasil yang keliru, tekan <b>"Penilaian ini keliru?"</b> pada pernyataan tersebut, atau tulis di bagian Komentar beranda (pilih jenis "Bug") dengan menyertakan tautan hasilnya.</p>
+
+<h2>Perubahan</h2>
+<p>Halaman ini dapat diperbarui seiring perubahan fitur. Tanggal pembaruan terakhir tercantum di bagian atas.</p>
+<footer>© 2026 FactScope · Built by JS</footer>
+</main>
+</body>
+</html>

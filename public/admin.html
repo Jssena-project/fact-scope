@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – FactScope</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--text:#f4f4f2;--muted:#a3a3ab;--line:rgba(255,255,255,.14);--red:#e5171f;--ok:#34d399;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px}h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,small{color:var(--muted)}input,button{font:inherit}input{width:100%;max-width:360px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+button{background:var(--red);color:#fff;border:0;border-radius:4px;padding:10px 16px;font-weight:700;cursor:pointer}button.g{background:transparent;color:var(--text);border:1px solid var(--line)}button.d{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:6px 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}th{color:var(--muted);font-weight:600}
+.cm{border:1px solid var(--line);border-radius:4px;background:var(--bg2);padding:12px 14px;margin:8px 0}.cm .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cm p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--muted)}.sp{margin-left:auto}.msg{color:var(--bad);min-height:1.4em}.ok{color:var(--ok)}.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Admin FactScope</h1><p>Halaman ini tidak ditautkan dari mana pun. Masukkan <code>ADMIN_TOKEN</code> yang Anda isi di Vercel.</p>
+<div id="login"><input id="tok" type="password" placeholder="ADMIN_TOKEN" autocomplete="off"> <button id="go" type="button">Masuk</button><p class="msg" id="msg"></p></div>
+<div id="panel" style="display:none">
+  <h2>Status server</h2><div class="tw"><table id="st"></table></div><p><button class="g" id="llm" type="button">Uji AI sekarang</button> <span id="llmr"></span></p>
+  <h2>Pemakaian 7 hari terakhir</h2><div class="tw"><table id="tot"></table></div><div class="tw" id="hari"></div>
+  <h2>Komentar <span id="cn"></span></h2><div id="cl"></div>
+  <p><button class="g" id="out" type="button">Keluar</button></p>
+</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T='';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function H(){return {'x-admin-token':T}}
+function row(t,a,b){var r=el('tr');r.appendChild(el(t,null,a));r.appendChild(el(t,null,b));return r}
+async function health(llm){var r=await fetch('/api/health'+(llm?'?llm=1':''),{headers:H()});return r.json()}
+async function loadComments(){
+  var j={};try{j=await (await fetch('/api/comments')).json()}catch(e){}
+  var g=$('cl'),it=j.items||[];g.textContent='';$('cn').textContent='('+(j.total||0)+')';
+  if(!it.length)g.appendChild(el('p',null,'Belum ada komentar.'));
+  it.forEach(function(c){
+    var d=el('div','cm'),h=el('div','h');h.appendChild(el('b',null,c.n));h.appendChild(el('span','tag',c.k));h.appendChild(el('small',null,new Date(c.at).toLocaleString('id-ID')));
+    var b=el('button','d sp','Hapus');b.type='button';b.onclick=async function(){if(!confirm('Hapus komentar dari '+c.n+'?'))return;b.disabled=true;
+      await fetch('/api/comments',{method:'DELETE',headers:Object.assign({'Content-Type':'application/json'},H()),body:JSON.stringify({id:c.id})});loadComments()};
+    h.appendChild(b);d.appendChild(h);d.appendChild(el('p',null,c.t));g.appendChild(d)})}
+async function load(){
+  var h;try{h=await health(false)}catch(e){$('msg').textContent='Tidak bisa menghubungi server.';return false}
+  if(typeof h.statistik==='string'){$('msg').textContent='Token salah.';return false}
+  var st=$('st');st.textContent='';
+  [['Mode',h.mode],['AI aktif',(h.llm_aktif||[]).join(', ')||'tidak ada'],['Pencarian',h.pencarian],['Penyimpanan',h.penyimpanan],['Cek fakta (key)',h.factcheck_key_ada?'ada':'tidak ada'],['Transkrip cadangan',h.transkrip_cadangan]].forEach(function(x){st.appendChild(row('td',x[0],x[1]||'-'))});
+  var tot=$('tot');tot.textContent='';var keys=Object.keys(h.statistik.total||{}).sort();
+  if(!keys.length)tot.appendChild(row('td','Belum ada data',''));else{tot.appendChild(row('th','Kejadian','Jumlah'));keys.forEach(function(k){tot.appendChild(row('td',k,String(h.statistik.total[k])))})}
+  var hr=$('hari');hr.textContent='';var days=Object.keys(h.statistik.hari||{});
+  if(keys.length){var t=el('table'),hd=el('tr');['Hari','analisis','selesai','gagal','cache_hit','tanpa_ai','dibatasi'].forEach(function(x){hd.appendChild(el('th',null,x))});t.appendChild(hd);
+    days.forEach(function(dy){var v=h.statistik.hari[dy]||{},r=el('tr');r.appendChild(el('td',null,dy));['analisis','selesai','gagal','cache_hit','tanpa_ai','dibatasi'].forEach(function(k){r.appendChild(el('td',null,String(v[k]||0)))});t.appendChild(r)});hr.appendChild(t)}
+  await loadComments();return true}
+async function enter(t){T=t;if(!T)return;if(await load()){try{sessionStorage.setItem('fs-admin',T)}catch(e){}$('login').style.display='none';$('panel').style.display='block'}}
+$('go').onclick=function(){$('msg').textContent='';enter($('tok').value.trim())};
+$('tok').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('llm').onclick=async function(){var o=$('llmr');o.textContent='Menguji…';try{var h=await health(true),u=h.uji_llm||{};o.className=u.ok?'ok':'';o.textContent=u.ok?'AI bekerja (penyedia: '+u.penyedia+')':'Gagal: '+(u.error||'tidak ada AI aktif')}catch(e){o.textContent='Gagal menghubungi server.'}};
+$('out').onclick=function(){try{sessionStorage.removeItem('fs-admin')}catch(e){}location.reload()};
+try{var s=sessionStorage.getItem('fs-admin');if(s)enter(s)}catch(e){}
+})();
+</script>
+</body>
+</html>

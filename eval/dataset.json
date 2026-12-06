@@ -1,0 +1,14 @@
+[
+  { "text": "Air mendidih pada suhu 100 derajat Celsius pada tekanan udara standar di permukaan laut.", "label": "didukung", "catatan": "Fakta fisika dasar" },
+  { "text": "Matahari mengelilingi Bumi.", "label": "bertentangan", "catatan": "Fakta astronomi dasar" },
+  { "text": "Indonesia memproklamasikan kemerdekaan pada tahun 1945.", "label": "didukung", "catatan": "Fakta sejarah" },
+  { "text": "Indonesia memproklamasikan kemerdekaan pada tahun 1950.", "label": "bertentangan", "catatan": "Tahun salah" },
+  { "text": "Vaksin MMR menyebabkan autisme pada anak.", "label": "bertentangan", "catatan": "Hoaks kesehatan yang sudah dibantah banyak studi" },
+  { "text": "Gunung Everest adalah gunung tertinggi di dunia jika diukur dari permukaan laut.", "label": "didukung", "catatan": "Fakta geografi" },
+  { "text": "Tembok Besar Tiongkok bisa terlihat dengan mata telanjang dari Bulan.", "label": "bertentangan", "catatan": "Mitos populer" },
+  { "text": "Jakarta adalah ibu kota Indonesia pada tahun 2020.", "label": "didukung", "catatan": "Fakta pada tahun tertentu" },
+  { "text": "Jumlah penduduk Indonesia pada tahun 2023 sekitar 278 juta jiwa.", "label": "didukung", "catatan": "Angka BPS, periksa kembali sebelum dipakai" },
+  { "text": "Jumlah penduduk Indonesia pada tahun 2023 sekitar 150 juta jiwa.", "label": "bertentangan", "catatan": "Angka jauh berbeda" },
+  { "text": "Suhu tubuh manusia yang normal sekitar 37 derajat Celsius.", "label": "didukung", "catatan": "Fakta kesehatan umum" },
+  { "text": "Warung makan di dekat rumah saya adalah yang paling enak di kota ini.", "label": "belum_cukup", "catatan": "Opini, tidak bisa diverifikasi" }
+]

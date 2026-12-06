@@ -1,0 +1,21 @@
+const assert = require('assert');
+process.env.ADMIN_TOKEN = 'rahasia';
+const h = require('../api/comments.js');
+const call = (method, body, headers = {}) => new Promise((ok) => { const res = { setHeader() {}, end(s) { ok({ code: this.statusCode, body: JSON.parse(s) }); } }; h({ method, body, headers: Object.assign({ 'x-forwarded-for': '1.1.1.' + (body && body.ip || 1) }, headers), socket: {} }, res); });
+(async () => {
+  let r = await call('GET'); assert(r.code === 200 && r.body.total === 0);
+  r = await call('POST', { name: 'Budi', text: 'Tombol tempel tidak jalan di HP saya', type: 'bug' });
+  assert(r.code === 200 && r.body.item.k === 'bug' && r.body.total === 1, 'kirim ok');
+  const id = r.body.item.id;
+  r = await call('POST', { name: 'Bot', text: 'spam spam spam', website: 'http://x' }); assert(r.code === 200 && !r.body.item, 'honeypot'); 
+  r = await call('GET'); assert(r.body.total === 1, 'honeypot tidak tersimpan');
+  r = await call('POST', { name: 'B', text: 'halo halo halo' }); assert(r.code === 400, 'nama pendek');
+  r = await call('POST', { name: 'Ani', text: 'cek http://a.com dan http://b.com' }); assert(r.code === 400, 'terlalu banyak tautan');
+  r = await call('POST', { name: '<b>Ani</b>\n', text: '<script>alert(1)</script> komentar', type: 'aneh' }); assert(r.code === 200 && r.body.item.k === 'lain', 'tipe tak dikenal jadi lain');
+  for (let i = 0; i < 6; i++) r = await call('POST', { name: 'Spammer', text: 'komentar nomor ' + i, ip: 9 });
+  assert(r.code === 429, 'pembatasan laju: ' + r.code);
+  r = await call('DELETE', { id }); assert(r.code === 403, 'hapus tanpa token');
+  r = await call('DELETE', { id }, { 'x-admin-token': 'rahasia' }); assert(r.code === 200, 'hapus dengan token');
+  r = await call('GET'); assert(!r.body.items.some((x) => x.id === id), 'terhapus');
+  console.log('KOMENTAR API OK');
+})().catch((e) => { console.error('GAGAL:', e.message); process.exit(1); });
